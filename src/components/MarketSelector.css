@@ -1,0 +1,76 @@
+.market-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.4rem;
+  color: inherit;
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.market-btn:hover span,
+.market-btn:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.market-btn--footer {
+  padding: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.market-btn--mobile {
+  padding: 0.9rem 0;
+  font-size: 0.85rem;
+}
+@media (max-width: 900px) {
+  .market-btn--bar {
+    display: none;
+  }
+}
+
+.market-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.45);
+}
+.market-dialog__panel {
+  width: min(420px, 100%);
+  background: #fff;
+  color: #111;
+  padding: 1.75rem;
+  display: grid;
+  gap: 0.9rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.market-dialog__panel h2 {
+  margin: 0;
+  font-family: var(--font-serif, serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+.market-dialog__lead,
+.market-dialog__note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #555;
+}
+.market-dialog__note {
+  padding: 0.6rem 0.75rem;
+  background: #f6f3ee;
+}
+.market-dialog__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}

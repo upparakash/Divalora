@@ -16,6 +16,8 @@
   --font-logo: "Bodoni Moda", "Didot", "Times New Roman", serif;
 
   --nav-height: 84px;
+  /* Set by the announcement bar when it's showing (0 otherwise). */
+  --announce-h: 0px;
 
   color-scheme: light;
 }
@@ -34,6 +36,16 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Honeypot field for spam bots — kept off-screen rather than display:none,
+   since some bots skip fields that are display:none. */
+.hp-field {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
 .skip-link {
@@ -99,7 +111,7 @@ body {
    hero), which takes it out of flow — reserve its height here so every
    other page's content isn't tucked underneath it. */
 #main {
-  padding-top: var(--nav-height);
+  padding-top: calc(var(--nav-height) + var(--announce-h));
 }
 
 img {

@@ -1,0 +1,298 @@
+/* Full-screen first view of the product page. The header floats over it
+   (see Navbar: transparent on product pages at the top). */
+
+.pstage {
+  --pstage-ground: #f2efea;
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  max-height: 1100px;
+  margin-top: calc(-1 * (var(--nav-height) + var(--announce-h)));
+  overflow: hidden;
+  background: var(--pstage-ground);
+  transition: background-color 0.6s ease;
+}
+
+.pstage__photo {
+  position: absolute;
+  inset: calc(var(--nav-height) + var(--announce-h)) 0 96px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.pstage__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: pstage-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes pstage-in {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+}
+
+/* Soft studio vignette, darker at the top so the white header reads. */
+.pstage__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgb(28 24 20 / 0.42), rgb(28 24 20 / 0) 22%),
+    radial-gradient(120% 95% at 50% 52%, rgb(0 0 0 / 0) 46%, rgb(36 30 26 / 0.34) 100%);
+}
+
+/* ---- Bottom bar ---- */
+
+.pstage__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48px;
+  pointer-events: none;
+}
+
+.pstage__bar > * {
+  pointer-events: auto;
+}
+
+.pstage__pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: min(400px, 60vw);
+  padding: 5px 5px 5px 18px;
+  border-radius: 14px;
+  background: rgb(58 52 46 / 0.55);
+  backdrop-filter: blur(14px) saturate(1.2);
+  color: #fff;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.12);
+}
+
+.pstage__name {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.pstage__name:has(.is-marquee) {
+  mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 14px), transparent);
+}
+
+.pstage__name-track {
+  display: flex;
+  gap: 40px;
+  width: 100%;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+}
+
+.pstage__name-track em {
+  margin-left: 12px;
+  font-style: normal;
+  opacity: 0.75;
+}
+
+.pstage__name-track.is-marquee {
+  width: max-content;
+  animation: pstage-marquee 14s linear infinite;
+}
+
+.pstage__name:hover .pstage__name-track.is-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes pstage-marquee {
+  to {
+    transform: translateX(calc(-50% - 20px));
+  }
+}
+
+.pstage__call {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pstage__call:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.pstage svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.pstage__nav {
+  position: absolute;
+  right: 112px; /* clear of the chat bubble */
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pstage__thumbs {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 6px;
+  background: rgb(58 52 46 / 0.4);
+  backdrop-filter: blur(12px);
+}
+
+.pstage__thumb {
+  width: 32px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #f2efea;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.pstage__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pstage__thumb:hover,
+.pstage__thumb.is-active {
+  opacity: 1;
+  border-color: #fff;
+}
+
+.pstage__more {
+  display: grid;
+  place-items: center;
+  background: rgb(40 36 32 / 0.75);
+  color: #fff;
+  font: inherit;
+  font-size: 0.7rem;
+}
+
+.pstage__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.pstage__arrows button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(58 52 46 / 0.45);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pstage__arrows button:hover {
+  background: rgb(30 26 22 / 0.75);
+}
+
+.pstage__dots {
+  display: none;
+}
+
+.pstage button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Phones and tablets */
+@media (max-width: 900px) {
+  .pstage {
+    height: 82svh;
+    min-height: 480px;
+  }
+
+  .pstage__photo {
+    bottom: 110px;
+  }
+
+  .pstage__bar {
+    flex-direction: column;
+    gap: 14px;
+    bottom: 22px;
+    padding: 0 18px;
+  }
+
+  .pstage__pill {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .pstage__nav {
+    display: none;
+  }
+
+  .pstage__dots {
+    display: flex;
+    gap: 6px;
+    order: -1;
+  }
+
+  .pstage__dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgb(40 36 32 / 0.25);
+    transition: background 0.2s ease, width 0.3s ease;
+  }
+
+  .pstage__dots i.is-active {
+    width: 18px;
+    border-radius: 3px;
+    background: rgb(40 36 32 / 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pstage__img,
+  .pstage__name-track.is-marquee {
+    animation: none;
+  }
+}

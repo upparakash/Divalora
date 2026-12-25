@@ -1,0 +1,30 @@
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  padding-top: 80px;
+  padding-bottom: 40px;
+}
+
+.contact__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact__intro h1 {
+  font-size: 2.4rem;
+}
+
+.contact__intro p {
+  color: var(--charcoal-soft);
+  max-width: 44ch;
+}
+
+@media (max-width: 900px) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 48px;
+  }
+}

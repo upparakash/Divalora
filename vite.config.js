@@ -23,6 +23,9 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: apiProxy,
+    // The API, its uploads and import tooling aren't part of the website bundle;
+    // watching them only adds churn (and crashed the watcher on Windows).
+    watch: { ignored: ['**/server/**', '**/product-import/**', '**/dist/**', '**/backups/**'] },
   },
   preview: {
     proxy: apiProxy,

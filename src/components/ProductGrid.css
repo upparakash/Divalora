@@ -1,6 +1,6 @@
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 34px 26px;
   padding: 60px 48px 100px;
 }
@@ -9,12 +9,14 @@
   display: block;
 }
 
+/* Packshots are 4:5 on the same warm studio ground as the frame, so the
+   photo and its card read as one surface. */
 .products__media {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--cream-deep);
+  background: #f2efea;
 }
 
 .products__img {
@@ -23,15 +25,23 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.products__frame:hover .products__img {
+  transform: scale(1.025);
 }
 
 .products__img--hover {
   opacity: 0;
 }
 
-.products__item:hover .products__img--hover {
+.products__frame:hover .products__img--hover {
   opacity: 1;
+}
+
+.products__frame:hover .products__img--primary:has(+ .products__img--hover) {
+  opacity: 0;
 }
 
 .products__placeholder {
@@ -41,12 +51,27 @@
   height: 100%;
 }
 
+/* Name on its own line; colours (count left, dots right); then price. */
 .products__info {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-top: 12px;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 6px;
+  padding-top: 14px;
+}
+
+.products__info > * {
+  grid-column: 1 / -1;
+}
+
+.products__info > .products__edition {
+  grid-column: 1;
+}
+
+.products__info > .products__dots {
+  grid-column: 2;
+  justify-self: end;
 }
 
 .products__info h3 {
@@ -86,5 +111,192 @@
 
   .products-skeleton {
     height: 640px;
+  }
+}
+
+.products__badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  background: var(--paper);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---- Card extras: frame, stickers, quick add, colour dots, rating ---- */
+.products__frame {
+  position: relative;
+}
+
+.products__media {
+  display: block;
+}
+
+.products__info {
+  color: inherit;
+}
+
+.products__edition {
+  font-size: 0.78rem;
+  color: var(--charcoal-soft);
+}
+
+.products__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.products__dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* A larger invisible hit area for fingers. */
+.products__dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.products__dot:hover,
+.products__dot.is-active {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12), 0 0 0 2px #fff, 0 0 0 3px var(--ink);
+}
+
+.products__dot:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.products__info h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+.products__dots em {
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--charcoal-soft);
+}
+
+.products__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--charcoal-soft);
+}
+
+.products__was {
+  margin-right: 8px;
+  color: var(--charcoal-soft);
+  font-size: 0.92em;
+}
+
+.products__now {
+  color: #9e2a1f;
+}
+
+.products__stickers {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.sticker {
+  padding: 4px 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  animation: sticker-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+.sticker--sale {
+  background: #9e2a1f;
+  color: #fff;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+@keyframes sticker-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-6deg);
+  }
+}
+
+.products__quick {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  padding: 11px 12px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.products__item:hover .products__quick,
+.products__quick:focus-visible,
+.products__quick.is-added {
+  opacity: 1;
+  transform: none;
+}
+
+.products__quick:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.products__quick.is-added {
+  background: var(--ink);
+  color: #fff;
+}
+
+.products__quick:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Touch screens have no hover: keep the quick add out of the way. */
+@media (hover: none) {
+  .products__quick {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker {
+    animation: none;
   }
 }

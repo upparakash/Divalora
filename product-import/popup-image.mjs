@@ -1,0 +1,17 @@
+import fs from "fs";
+const S = "file:///C:/Users/ADMIN/OneDrive/Desktop/Divelora/server/src";
+const { Media } = await import(`${S}/models/index.js`);
+const { processImage, uniqueName } = await import(`${S}/services/images.js`);
+const { storage } = await import(`${S}/services/storage.js`);
+const { getContent, saveContent } = await import(`${S}/services/content.js`);
+const ROOT = "C:/Users/ADMIN/OneDrive/Desktop/Divelora/product-import";
+const plan = JSON.parse(fs.readFileSync(`${ROOT}/plan.json`, "utf8"));
+const [id, n] = plan["halfmoon-zip-hobo"]["Turquoise"][0].split("#");
+const out = await processImage(fs.readFileSync(`${ROOT}/panels/${id}-${n}.png`), { base: uniqueName("img-"), widths: [800, 1600] });
+for (const f of out.outputs) await storage.put(`content/${f.name}`, f.buffer, f.contentType);
+const alt = "Chandra Half-Moon Hobo in Turquoise";
+await Media.create({ filename: out.filename, alt, width: out.width, height: out.height, uploadedById: null });
+const popup = structuredClone(await getContent("popup"));
+popup.image = { src: `content/${out.filename}`, alt };
+console.log(await saveContent("popup", popup, null));
+process.exit(0);

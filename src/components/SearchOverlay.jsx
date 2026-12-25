@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { search, getProduct, productImageUrl } from "../lib/api.js";
+import { search, getProduct, productImageUrl, productImageSrcSet } from "../lib/api.js";
 import { formatPrice } from "../lib/format.js";
 import "./SearchOverlay.css";
 
@@ -138,7 +138,7 @@ export default function SearchOverlay({ open, onClose }) {
                         onClick={onClose}
                       >
                         <span className="search-overlay__thumb">
-                          {img && <img src={img} alt="" loading="lazy" />}
+                          {img && <img src={img} srcSet={productImageSrcSet(item, 0)} sizes="64px" alt="" loading="lazy" />}
                         </span>
                         <span className="search-overlay__result-info">
                           <span className="search-overlay__result-name">{item.name}</span>

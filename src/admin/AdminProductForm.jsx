@@ -8,8 +8,12 @@ import {
   deleteProductImage,
 } from "../lib/adminApi.js";
 import { productImageUrl } from "../lib/api.js";
+import AdminVariants from "./AdminVariants.jsx";
+import { enabledCurrencies } from "../lib/market.js";
+import { priceFromInr } from "../lib/currencies.js";
+import { formatPrice } from "../lib/format.js";
 
-const CATEGORIES = ["Tote", "Shoulder Bag", "Top Handle", "Crossbody", "Mini Bag", "Clutch", "Travel"];
+const CATEGORIES = ["Tote", "Shoulder Bag", "Top Handle", "Crossbody", "Mini Bag", "Clutch", "Travel", "Wallet"];
 
 function slugify(value) {
   return value
@@ -25,7 +29,7 @@ const EMPTY_FORM = {
   name: "",
   category: CATEGORIES[0],
   price: "",
-  currency: "USD",
+  currency: "INR",
   colorway: "",
   material: "",
   dimensions: "",
@@ -33,6 +37,11 @@ const EMPTY_FORM = {
   details: "",
   isFeatured: false,
   isNew: false,
+  compareAtPrice: "",
+  badge: "",
+  isActive: true,
+  priceOnRequest: false,
+  priceOverrides: {},
 };
 
 export default function AdminProductForm({ mode }) {
@@ -67,6 +76,11 @@ export default function AdminProductForm({ mode }) {
           details: (p.details || []).join("\n"),
           isFeatured: p.isFeatured,
           isNew: p.isNew,
+          compareAtPrice: p.compareAtPrice ?? "",
+          badge: p.badge || "",
+          isActive: p.isActive !== false,
+          priceOnRequest: !!p.priceOnRequest,
+          priceOverrides: Object.fromEntries(Object.entries(p.priceOverrides || {}).map(([k, v]) => [k, String(v)])),
         });
       })
       .catch((err) => setError(err.message));
@@ -88,6 +102,9 @@ export default function AdminProductForm({ mode }) {
     const payload = {
       ...form,
       price: Number(form.price),
+      compareAtPrice: form.compareAtPrice === "" ? null : Number(form.compareAtPrice),
+      badge: form.badge.trim() || null,
+      priceOverrides: Object.fromEntries(Object.entries(form.priceOverrides || {}).filter(([, v]) => String(v).trim() !== "").map(([k, v]) => [k, Number(v)])),
       details: form.details
         .split("\n")
         .map((line) => line.trim())
@@ -141,7 +158,7 @@ export default function AdminProductForm({ mode }) {
     <>
       <div className="admin__toolbar">
         <h1>{isEdit ? `Edit — ${product?.name || ""}` : "New Product"}</h1>
-        <Link to="/admin" className="admin-btn admin-btn--ghost">
+        <Link to="/admin/products" className="admin-btn admin-btn--ghost">
           ← Back to list
         </Link>
       </div>
@@ -185,6 +202,19 @@ export default function AdminProductForm({ mode }) {
             />
           </div>
           <div className="admin-form__field">
+            <label>Was price (optional)</label>
+            <input type="number" step="0.01" min="0" value={form.compareAtPrice} onChange={(e) => handleChange("compareAtPrice", e.target.value)} placeholder="Original price, for a sale" />
+            <span className="admin-form__hint">
+              {Number(form.compareAtPrice) > Number(form.price) && Number(form.price) > 0
+                ? `Shows a −${Math.round(((form.compareAtPrice - form.price) / form.compareAtPrice) * 100)}% sticker with the old price struck through`
+                : "Higher than Price to show a sale sticker"}
+            </span>
+          </div>
+          <div className="admin-form__field">
+            <label>Sticker (optional)</label>
+            <input value={form.badge} maxLength={24} onChange={(e) => handleChange("badge", e.target.value)} placeholder="e.g. Bestseller, Festive edit" />
+          </div>
+          <div className="admin-form__field">
             <label>Currency</label>
             <input value={form.currency} onChange={(e) => handleChange("currency", e.target.value)} />
           </div>
@@ -210,6 +240,37 @@ export default function AdminProductForm({ mode }) {
           </div>
         </div>
 
+        <fieldset className="admin-form__field admin-form__field--full admin-prices">
+          <legend>Prices in other currencies (optional)</legend>
+          <span className="admin-form__hint">
+            Empty = converted from the INR price with the rate, markup and rounding in Settings → Markets &amp; shipping (shown greyed). Enter an exact price to fix it for
+            that currency; a “was” price keeps the same saving.
+          </span>
+          <div className="admin-prices__grid">
+            {enabledCurrencies()
+              .filter((c) => c.code !== "INR")
+              .map((c) => {
+                const auto = form.currency === "INR" && Number(form.price) > 0 ? priceFromInr(Number(form.price), c) : null;
+                return (
+                  <label key={c.code} className="admin-prices__cell">
+                    <span>
+                      {c.symbol.trim()} {c.code}
+                    </span>
+                    <input
+                      type="number"
+                      step="any"
+                      min="0"
+                      value={form.priceOverrides?.[c.code] ?? ""}
+                      placeholder={auto != null ? String(auto) : ""}
+                      onChange={(e) => setForm((f) => ({ ...f, priceOverrides: { ...f.priceOverrides, [c.code]: e.target.value } }))}
+                    />
+                    {auto != null && !form.priceOverrides?.[c.code] && <small className="crm-muted">auto {formatPrice(auto, c.code)}</small>}
+                  </label>
+                );
+              })}
+          </div>
+        </fieldset>
+
         <div className="admin-form__checkboxes">
           <label className="admin-form__checkbox">
             <input
@@ -222,6 +283,14 @@ export default function AdminProductForm({ mode }) {
           <label className="admin-form__checkbox">
             <input type="checkbox" checked={form.isNew} onChange={(e) => handleChange("isNew", e.target.checked)} />
             New Season
+          </label>
+          <label className="admin-form__checkbox">
+            <input type="checkbox" checked={form.isActive} onChange={(e) => handleChange("isActive", e.target.checked)} />
+            Show on website
+          </label>
+          <label className="admin-form__checkbox">
+            <input type="checkbox" checked={form.priceOnRequest} onChange={(e) => handleChange("priceOnRequest", e.target.checked)} />
+            Price on request (can't be bought online)
           </label>
         </div>
 
@@ -258,9 +327,11 @@ export default function AdminProductForm({ mode }) {
             onChange={handleUpload}
             disabled={uploading}
           />
-          <p className="admin-form__hint">JPEG, PNG or WEBP, up to 8MB. Saved to /public/products/{product.slug}/.</p>
+          <p className="admin-form__hint">JPEG, PNG or WEBP, up to 8MB. Optimised automatically (WebP in several sizes).</p>
         </div>
       )}
+
+      {isEdit && product && <AdminVariants product={product} />}
     </>
   );
 }

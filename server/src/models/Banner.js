@@ -33,6 +33,13 @@ export const Banner = sequelize.define(
       type: DataTypes.STRING(160),
       field: "media_filename",
     },
+    // True when an image banner has WebP size variants.
+    mediaVariants: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+      field: "media_variants",
+    },
     posterFilename: {
       type: DataTypes.STRING(160),
       field: "poster_filename",

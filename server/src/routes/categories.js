@@ -9,6 +9,7 @@ categoriesRouter.get(
   asyncHandler(async (_req, res) => {
     const counts = await Product.findAll({
       attributes: ["category", [Product.sequelize.fn("COUNT", Product.sequelize.col("id")), "count"]],
+      where: { isActive: true },
       group: ["category"],
       raw: true,
     });

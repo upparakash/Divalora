@@ -1,0 +1,9 @@
+node_modules
+server/node_modules
+dist
+backups
+.git
+.claude
+server/.env
+*.log
+Products

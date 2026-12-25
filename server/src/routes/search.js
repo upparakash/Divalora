@@ -2,6 +2,7 @@ import { Router } from "express";
 import { Op } from "sequelize";
 import { Product } from "../models/Product.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+import { pricedProduct } from "../services/catalog.js";
 
 export const searchRouter = Router();
 
@@ -18,6 +19,7 @@ searchRouter.get(
     const like = `%${query}%`;
     const { rows, count } = await Product.findAndCountAll({
       where: {
+        isActive: true,
         [Op.or]: [
           { name: { [Op.like]: like } },
           { styleCode: { [Op.like]: like } },
@@ -29,6 +31,6 @@ searchRouter.get(
       limit: limitNum,
     });
 
-    res.json({ items: rows, total: count, query });
+    res.json({ items: await Promise.all(rows.map((p) => pricedProduct(p, req.market))), total: count, query });
   })
 );

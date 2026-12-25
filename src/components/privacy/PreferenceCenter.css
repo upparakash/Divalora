@@ -1,0 +1,348 @@
+/* Cookie preference centre (modal; full-screen accordion on mobile). */
+.prefs {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 10, 10, 0.55);
+  animation: prefs-fade 0.3s ease both;
+}
+
+@keyframes prefs-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes prefs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.prefs__dialog {
+  position: relative;
+  width: min(880px, 100%);
+  max-height: min(640px, calc(100vh - 48px));
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--charcoal);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+  animation: prefs-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  outline: none;
+}
+
+.prefs__head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.prefs__brand {
+  font-family: var(--font-logo);
+  font-size: 1.05rem;
+  letter-spacing: 0.24em;
+  color: var(--ink);
+}
+
+.prefs__title {
+  flex: 1;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+}
+
+.prefs__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.prefs button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Desktop: categories left, description right. */
+.prefs__main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+.prefs__tabs {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: var(--cream-deep);
+  overflow-y: auto;
+}
+
+.prefs__tab {
+  position: relative;
+  text-align: left;
+  padding: 18px 24px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--charcoal-soft);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.prefs__tab:hover {
+  color: var(--ink);
+}
+
+.prefs__tab.is-active {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.prefs__tab.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--ink);
+}
+
+.prefs__panel {
+  padding: 28px 32px;
+  overflow-y: auto;
+  animation: prefs-fade 0.3s ease both;
+}
+
+.prefs__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.prefs__panel-head h3 {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.prefs__panel-body,
+.prefs__acc-panel {
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.prefs__panel-body p + p,
+.prefs__acc-panel p + p,
+.prefs__panel-body p + ul,
+.prefs__acc-panel p + ul,
+.prefs__panel-body ul + p,
+.prefs__acc-panel ul + p {
+  margin-top: 12px;
+}
+
+.prefs__panel-body ul,
+.prefs__acc-panel ul {
+  padding-left: 1.2em;
+}
+
+.prefs__panel-body a,
+.prefs__acc-panel a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prefs__note {
+  color: var(--charcoal-soft);
+  font-style: italic;
+}
+
+/* Toggle */
+.prefs__toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.prefs__always {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.prefs__always--muted {
+  color: var(--charcoal-soft);
+  font-weight: 400;
+}
+
+.prefs__switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.prefs__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.prefs__switch.is-on {
+  background: var(--ink);
+}
+
+.prefs__switch.is-on .prefs__knob {
+  transform: translateX(20px);
+  background: var(--paper);
+}
+
+.prefs__switch:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Footer buttons */
+.prefs__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 28px;
+  border-top: 1px solid var(--line);
+}
+
+.prefs__btn {
+  padding: 13px 24px;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+/* Mobile: full screen, accordion list. */
+.prefs__accordion {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.prefs__acc {
+  border-bottom: 1px solid var(--line);
+}
+
+.prefs__acc-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 22px;
+}
+
+.prefs__acc-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.prefs__acc-sign {
+  width: 14px;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.prefs__acc.is-open .prefs__acc-btn {
+  font-weight: 500;
+}
+
+.prefs__acc-panel {
+  padding: 0 22px 20px 50px;
+  animation: prefs-fade 0.3s ease both;
+}
+
+@media (max-width: 720px) {
+  .prefs {
+    padding: 0;
+  }
+
+  .prefs__dialog {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
+
+  .prefs__head {
+    padding: 16px 22px;
+  }
+
+  .prefs__title {
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+  }
+
+  .prefs__foot {
+    flex-direction: column-reverse;
+    padding: 16px 22px calc(16px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+
+  .prefs__btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prefs,
+  .prefs__dialog,
+  .prefs__panel,
+  .prefs__acc-panel {
+    animation: none;
+  }
+
+  .prefs__knob {
+    transition: none;
+  }
+}

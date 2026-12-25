@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import Logo from "./Logo.jsx";
 import SearchOverlay from "./SearchOverlay.jsx";
+import MarketSelector from "./MarketSelector.jsx";
 import { CATEGORIES } from "../lib/categories.js";
+import { getCategories } from "../lib/api.js";
+import { useShop } from "../shop/ShopContext.js";
+import { BagIcon, HeartIcon, UserIcon } from "../shop/icons.jsx";
 import "./Navbar.css";
 
 const LINKS = [
@@ -18,6 +22,8 @@ const TRANSPARENT_THRESHOLD = 40;
 export default function Navbar() {
   const location = useLocation();
   const isHome = location.pathname === "/";
+  // Pages that open on a full-screen photo: the header floats over it at the top.
+  const immersive = isHome || location.pathname.startsWith("/product/");
   const [open, setOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -25,8 +31,21 @@ export default function Navbar() {
   const [atTop, setAtTop] = useState(() => typeof window === "undefined" || window.scrollY <= TRANSPARENT_THRESHOLD);
   const lastScrollY = useRef(0);
   const megaTriggerRef = useRef(null);
+  const shop = useShop();
+  const bagCount = shop?.bag.count || 0;
+  const wishCount = shop?.wishlistIds.size || 0;
+  // Only list categories that have something in them; all of them until the counts arrive.
+  const [categories, setCategories] = useState(CATEGORIES);
+  useEffect(() => {
+    getCategories()
+      .then((rows) => {
+        const counts = Object.fromEntries(rows.map((r) => [r.category, r.count]));
+        setCategories(CATEGORIES.filter((c) => counts[c.label] > 0));
+      })
+      .catch(() => {});
+  }, []);
 
-  const transparent = isHome && atTop && !open && !megaOpen && !searchOpen;
+  const transparent = immersive && atTop && !open && !megaOpen && !searchOpen;
 
   function handleMegaBlur(e) {
     if (!e.currentTarget.contains(e.relatedTarget)) {
@@ -106,7 +125,7 @@ export default function Navbar() {
 
                   <div className={"navbar__mega" + (megaOpen ? " is-open" : "")}>
                     <div className="navbar__mega-inner container">
-                      {CATEGORIES.map((c) => (
+                      {categories.map((c) => (
                         <NavLink key={c.slug} to={`/handbags/${c.slug}`} className="navbar__mega-link">
                           {c.plural}
                         </NavLink>
@@ -131,6 +150,7 @@ export default function Navbar() {
           </NavLink>
 
           <div className="navbar__icons">
+            <MarketSelector variant="bar" />
             <button
               className="navbar__icon"
               aria-label="Search"
@@ -140,6 +160,21 @@ export default function Navbar() {
                 <circle cx="11" cy="11" r="7" />
                 <line x1="21" y1="21" x2="16.2" y2="16.2" />
               </svg>
+            </button>
+            <NavLink
+              to="/account"
+              className="navbar__icon navbar__icon--account"
+              aria-label={shop?.customer ? `Your account (${shop.customer.name || "signed in"})` : "Sign in"}
+            >
+              <UserIcon />
+            </NavLink>
+            <NavLink to="/wishlist" className="navbar__icon" aria-label={`Wishlist${wishCount ? `, ${wishCount} saved` : ""}`}>
+              <HeartIcon />
+              {wishCount > 0 && <span className="navbar__count">{wishCount}</span>}
+            </NavLink>
+            <button className="navbar__icon" aria-label={`Bag${bagCount ? `, ${bagCount} item${bagCount === 1 ? "" : "s"}` : ""}`} onClick={() => shop?.setBagOpen(true)}>
+              <BagIcon />
+              {bagCount > 0 && <span className="navbar__count">{bagCount}</span>}
             </button>
           </div>
         </div>
@@ -156,7 +191,7 @@ export default function Navbar() {
               </NavLink>
               {l.mega && (
                 <div className="navbar__mobile-sub">
-                  {CATEGORIES.map((c) => (
+                  {categories.map((c) => (
                     <NavLink
                       key={c.slug}
                       to={`/handbags/${c.slug}`}
@@ -170,6 +205,9 @@ export default function Navbar() {
               )}
             </div>
           ))}
+          <div className="navbar__mobile-group">
+            <MarketSelector variant="mobile" />
+          </div>
         </div>
       </header>
 

@@ -1,0 +1,217 @@
+/* Homepage category showcase: rolling category names over a gliding strip of
+   cut-out bags. */
+.cshow {
+  --cshow-line: 1.02em;
+  position: relative;
+  padding: clamp(3rem, 7vw, 6.5rem) 0 clamp(3.5rem, 6vw, 5.5rem);
+  background: #fff;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cshow__heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+}
+
+.cshow__eyebrow {
+  margin: 0 0 1.25rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+}
+
+/* Two lines visible; the upper one fades out as the reel rolls up. */
+.cshow__names {
+  font-family: var(--font-logo);
+  font-size: clamp(1.7rem, 6.2vw, 7.4rem);
+  line-height: 1;
+  height: calc(2 * var(--cshow-line));
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 38%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 38%, #000 100%);
+}
+
+.cshow.is-single .cshow__names {
+  height: var(--cshow-line);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.cshow__reel {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  transition: transform 0.95s cubic-bezier(0.65, 0, 0.25, 1);
+  will-change: transform;
+}
+
+.cshow__reel li {
+  height: var(--cshow-line);
+  white-space: nowrap;
+}
+
+.cshow__reel a {
+  display: inline-block;
+  color: var(--cshow-accent);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.cshow__reel a:hover {
+  opacity: 0.72;
+}
+
+.cshow__reel a:focus-visible {
+  outline: 2px solid var(--cshow-accent);
+  outline-offset: 4px;
+}
+
+/* ---- Strip ----------------------------------------------------------------- */
+
+.cshow__strip {
+  margin-top: clamp(2.5rem, 7vw, 7rem);
+  overflow: hidden;
+}
+
+.cshow__track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  width: max-content;
+  animation: cshow-glide var(--cshow-duration) linear infinite;
+}
+
+.cshow__track.is-stopped {
+  animation-play-state: paused;
+}
+
+@keyframes cshow-glide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.cshow__item {
+  flex: 0 0 auto;
+  width: clamp(150px, 14.5vw, 290px);
+}
+
+.cshow__item a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  outline-offset: 6px;
+}
+
+.cshow__img {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: clamp(120px, 11vw, 215px);
+}
+
+.cshow__img img {
+  max-width: 76%;
+  max-height: 100%;
+  object-fit: contain;
+  user-select: none;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.cshow__item.is-small .cshow__img img {
+  max-height: 64%;
+  max-width: 54%;
+}
+
+.cshow__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 1.1rem;
+  min-height: 2.6rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+.cshow__name {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.cshow__price {
+  color: var(--charcoal-soft);
+}
+
+.cshow__item a:hover .cshow__img img,
+.cshow__item a:focus-visible .cshow__img img {
+  transform: translateY(-8px) scale(1.04);
+}
+
+.cshow__item a:hover .cshow__label,
+.cshow__item a:focus-visible .cshow__label {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Pause / play (moving content must be stoppable) --------------------- */
+
+.cshow__toggle {
+  position: absolute;
+  left: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.cshow__toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cshow__toggle:focus-visible {
+  outline: 2px solid var(--ink);
+}
+
+/* Touch screens: no hover, so always show names; let people swipe the strip. */
+@media (hover: none) {
+  .cshow__label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cshow__reel {
+    transition: none;
+  }
+  .cshow__track {
+    animation: none;
+  }
+  .cshow__strip {
+    overflow-x: auto;
+  }
+}

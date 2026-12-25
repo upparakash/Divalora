@@ -7,6 +7,7 @@ export const CATEGORIES = [
   { slug: "mini-bags", label: "Mini Bag", plural: "Mini Bags" },
   { slug: "clutches", label: "Clutch", plural: "Clutches" },
   { slug: "travel", label: "Travel", plural: "Travel" },
+  { slug: "wallets", label: "Wallet", plural: "Wallets & Small Leather Goods" },
 ];
 
 export function categoryLabelFromSlug(slug) {

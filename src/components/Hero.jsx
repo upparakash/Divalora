@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import SmartLink from "./SmartLink.jsx";
 import ImagePanel from "./ImagePanel.jsx";
 import "./Hero.css";
 
-const LIGHT_BG_TONES = ["cream", "line", "gold"];
+const LIGHT_BG_TONES = ["cream", "line"];
 
 export default function Hero({
-  eyebrow,
   title,
   subtitle,
   ctaLabel,
@@ -14,6 +13,7 @@ export default function Hero({
   tone = "charcoal",
   mediaUrl,
   mediaType,
+  mediaSrcSet,
   posterUrl,
 }) {
   const [mediaFailed, setMediaFailed] = useState(false);
@@ -38,6 +38,9 @@ export default function Hero({
           <img
             className="hero__panel hero__media"
             src={mediaUrl}
+            srcSet={mediaSrcSet}
+            sizes={mediaSrcSet ? "100vw" : undefined}
+            fetchPriority="high"
             alt=""
             onError={() => setMediaFailed(true)}
           />
@@ -46,13 +49,12 @@ export default function Hero({
         <ImagePanel tone={tone} fill className="hero__panel" />
       )}
       <div className="hero__overlay container">
-        {eyebrow && <span className="eyebrow hero__eyebrow">{eyebrow}</span>}
         <h1 className="hero__title">{title}</h1>
         {subtitle && <p className="hero__subtitle">{subtitle}</p>}
-        {ctaLabel && (
-          <Link to={ctaTo} className="btn-gold hero__cta">
+        {ctaLabel && ctaTo && (
+          <SmartLink to={ctaTo} className="btn-gold hero__cta">
             {ctaLabel}
-          </Link>
+          </SmartLink>
         )}
       </div>
     </section>

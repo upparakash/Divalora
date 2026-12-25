@@ -25,9 +25,13 @@
 .hero--has-media .hero__overlay::before {
   content: "";
   position: absolute;
-  inset: 0;
+  /* The overlay is a .container, so stretch past it to the full hero width */
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
   z-index: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.4) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.6) 100%);
 }
 
 .hero--has-media.hero--on-light .hero__overlay::before {

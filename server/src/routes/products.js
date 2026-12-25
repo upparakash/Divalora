@@ -2,6 +2,7 @@ import { Router } from "express";
 import { Op } from "sequelize";
 import { Product, CATEGORIES } from "../models/Product.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+import { withVariants } from "../services/catalog.js";
 
 export const productsRouter = Router();
 
@@ -17,7 +18,7 @@ productsRouter.get(
   asyncHandler(async (req, res) => {
     const { category, sort = "newest", page = "1", limit = "24", featured, isNew, excludeSlug } = req.query;
 
-    const where = {};
+    const where = { isActive: true };
     if (category) {
       if (!CATEGORIES.includes(category)) {
         return res.status(400).json({ error: `Unknown category: ${category}` });
@@ -39,7 +40,7 @@ productsRouter.get(
     });
 
     res.json({
-      items: rows,
+      items: await withVariants(rows, req.market),
       total: count,
       page: pageNum,
       limit: limitNum,
@@ -54,6 +55,7 @@ productsRouter.get(
 
     const product = await Product.findOne({
       where: {
+        isActive: true,
         [Op.or]: [{ slug: idOrSlug }, { styleCode: idOrSlug }],
       },
     });
@@ -62,6 +64,6 @@ productsRouter.get(
       return res.status(404).json({ error: "Product not found" });
     }
 
-    res.json(product);
+    res.json(await withVariants(product, req.market));
   })
 );

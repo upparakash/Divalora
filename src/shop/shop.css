@@ -1,0 +1,464 @@
+/* ---- Wishlist heart -------------------------------------------------- */
+.wish-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 6px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: transform 0.15s ease;
+}
+
+.wish-btn:hover {
+  transform: scale(1.08);
+}
+
+.wish-btn.is-saved {
+  color: #b3261e;
+}
+
+.wish-btn--card {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* ---- Quantity stepper ---------------------------------------------------- */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+}
+
+.qty button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.qty button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.qty span {
+  min-width: 28px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* ---- Bag lines --------------------------------------------------------------- */
+.bag-line {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bag-line.is-sold-out .bag-line__img,
+.bag-line.is-sold-out .bag-line__name {
+  opacity: 0.5;
+}
+
+.bag-line__img {
+  aspect-ratio: 1;
+  background: var(--cream-deep);
+  overflow: hidden;
+}
+
+.bag-line__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bag-line__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.bag-line__name {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.bag-line__opt {
+  color: var(--charcoal-soft);
+}
+
+.bag-line__warn {
+  color: #9b1c1c;
+  font-size: 0.78rem;
+}
+
+.bag-line__qty {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.bag-line__remove {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--charcoal-soft);
+}
+
+/* ---- Bag drawer ------------------------------------------------------------------ */
+.bag-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.bag-drawer.is-open {
+  pointer-events: auto;
+}
+
+.bag-drawer__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.bag-drawer.is-open .bag-drawer__scrim {
+  opacity: 1;
+}
+
+.bag-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  outline: none;
+}
+
+.bag-drawer.is-open .bag-drawer__panel {
+  transform: none;
+}
+
+.bag-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bag-drawer__head h2 {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.bag-drawer__head h2 span {
+  color: var(--charcoal-soft);
+}
+
+.bag-drawer__close {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.bag-drawer__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0 28px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.bag-drawer__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  color: var(--charcoal-soft);
+}
+
+.bag-drawer__foot {
+  padding: 20px 28px 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bag-drawer__total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.bag-drawer__total strong {
+  font-weight: 500;
+}
+
+.bag-drawer__note {
+  font-size: 0.78rem;
+  color: var(--charcoal-soft);
+}
+
+.bag-drawer__cta {
+  text-align: center;
+  margin-top: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bag-drawer__panel,
+  .bag-drawer__scrim {
+    transition: none;
+  }
+}
+
+/* ---- Header icons ------------------------------------------------------------ */
+.navbar__icon {
+  position: relative;
+}
+
+.navbar__count {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.6rem;
+  line-height: 16px;
+  text-align: center;
+}
+
+.navbar--transparent .navbar__count {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ---- Notice ------------------------------------------------------------------- */
+.shop-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 210;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 22px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  max-width: calc(100vw - 40px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ---- Shared page form styles (account, bag) ----------------------------------- */
+.shop-page {
+  padding-top: 64px;
+  padding-bottom: 40px;
+}
+
+.shop-page__title {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.shop-page__sub {
+  color: var(--charcoal-soft);
+  margin-bottom: 36px;
+}
+
+.shop-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.shop-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.shop-field > label {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+}
+
+.shop-field input,
+.shop-field select,
+.shop-field textarea {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  border-radius: 0;
+}
+
+.shop-field input:focus,
+.shop-field select:focus,
+.shop-field textarea:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.shop-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.shop-error {
+  color: #9b1c1c;
+  font-size: 0.85rem;
+}
+
+.shop-success {
+  color: #1e6b3a;
+  font-size: 0.9rem;
+}
+
+.shop-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.shop-hint {
+  font-size: 0.8rem;
+  color: var(--charcoal-soft);
+}
+
+@media (max-width: 560px) {
+  .shop-row {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-page {
+    padding-top: 36px;
+  }
+}
+
+/* Wishlist: a few saved items keep normal card size instead of stretching. */
+.shop-page .products {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+/* Shown while we check whether the visitor is signed in (before the shop or
+   the sign-in page appears). */
+.signin-wait {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  font-family: var(--font-logo);
+  font-size: 1.6rem;
+  letter-spacing: 0.24em;
+  color: var(--ink);
+  animation: signin-wait-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes signin-wait-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signin-wait {
+    animation: none;
+  }
+}
+
+.bag-drawer__lines > .cart-offer {
+  margin-top: 16px;
+}
+
+.bag-drawer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bag-drawer__empty .bag-recs {
+  align-self: stretch;
+  margin-top: 28px;
+  padding: 18px 28px 0;
+  text-align: left;
+}
+
+.bag-page__saving strong,
+.checkout__saving strong,
+.checkout__saving span:last-child {
+  color: #0c831f;
+}
+
+.gift-card {
+  margin: 0 0 28px;
+  padding: 22px 20px;
+  background: #f5f1ea;
+  text-align: center;
+}
+
+.gift-card h2 {
+  margin: 0 0 14px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.bag-page__gift {
+  margin: 16px 0;
+}

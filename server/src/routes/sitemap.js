@@ -15,13 +15,14 @@ const CATEGORY_SLUGS = [
   "mini-bags",
   "clutches",
   "travel",
+  "wallets",
 ];
 
 sitemapRouter.get(
   "/sitemap.xml",
   asyncHandler(async (_req, res) => {
     const base = env.siteUrl;
-    const products = await Product.findAll({ attributes: ["slug", "updatedAt"] });
+    const products = await Product.findAll({ where: { isActive: true }, attributes: ["slug", "updatedAt"] });
 
     const staticUrls = [
       { loc: "/", changefreq: "weekly", priority: "1.0" },
@@ -32,6 +33,13 @@ sitemapRouter.get(
         priority: "0.8",
       })),
       { loc: "/about", changefreq: "monthly", priority: "0.5" },
+      { loc: "/contact", changefreq: "yearly", priority: "0.4" },
+      { loc: "/faq", changefreq: "monthly", priority: "0.4" },
+      ...["shipping", "returns", "care", "privacy", "terms"].map((slug) => ({
+        loc: `/policies/${slug}`,
+        changefreq: "yearly",
+        priority: "0.3",
+      })),
     ];
 
     const productUrls = products.map((p) => ({
@@ -65,6 +73,8 @@ sitemapRouter.get("/robots.txt", (_req, res) => {
     `User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /api/
+Disallow: /search
 
 Sitemap: ${env.siteUrl}/sitemap.xml
 `

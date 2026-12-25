@@ -1,0 +1,1585 @@
+{
+  "products": [
+    {
+      "key": "petal-woven-shoulder-bag",
+      "suggestedName": "Petal Woven Shoulder Bag",
+      "category": "Shoulder Bags",
+      "description": "Rounded U-shaped shoulder bag in woven leather with a thin knotted shoulder strap. A leather daisy charm on a green stem, a wave-print twilly scarf and a silver DIVELORA coin hang from the strap ends.",
+      "details": [
+        "Woven leather body",
+        "Knotted adjustable shoulder strap",
+        "Leather daisy charm on green leather stem",
+        "Wave-print twilly scarf",
+        "Silver-tone DIVELORA coin charm",
+        "Magnetic snap closure",
+        "Interior zip pocket and slip pocket",
+        "Tan fabric lining"
+      ],
+      "colourways": [
+        {
+          "name": "Coral",
+          "images": [
+            {
+              "id": "158iTPjEA-pgLPYemnA7HzOiWMy2zJUc4",
+              "file": "raw/158iTPjEA-pgLPYemnA7HzOiWMy2zJUc4.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1-xvyXXybAsOnXMaoU91wjj05oKFk1doy",
+              "file": "raw/1-xvyXXybAsOnXMaoU91wjj05oKFk1doy.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: left close-up front (strap cropped), middle interior top-down, right interior angled",
+              "width": 2172,
+              "height": 724,
+              "quality": "ok",
+              "note": "very wide 3:1 image; crop panels for gallery"
+            }
+          ]
+        },
+        {
+          "name": "Sunflower Yellow",
+          "images": [
+            {
+              "id": "1Cb-VNmjqB2e9xsNK0RvXKyFsx_WMZY4L",
+              "file": "raw/1Cb-VNmjqB2e9xsNK0RvXKyFsx_WMZY4L.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1JQ9MuErf75VmRGDciJt6wsuWrGYtRVUU",
+              "file": "raw/1JQ9MuErf75VmRGDciJt6wsuWrGYtRVUU.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL interior angled, TR interior top-down, BL close-up front, BR full view from other side",
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Violet",
+          "images": [
+            {
+              "id": "1UYEZ6D9vYYjwIgZoFG08-o3DEaeiW9bs",
+              "file": "raw/1UYEZ6D9vYYjwIgZoFG08-o3DEaeiW9bs.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "only one photo for this colour"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": "Violet has a single front photo only."
+    },
+    {
+      "key": "halfmoon-zip-hobo",
+      "suggestedName": "Halfmoon Zip Hobo",
+      "category": "Shoulder Bags",
+      "description": "Smooth-leather half-moon hobo with a gold-tone top zip, a centre seam and a small stitched tab at the base. Adjustable shoulder strap on gold rings, with a printed twilly scarf and a gold DIVELORA coin charm.",
+      "details": [
+        "Smooth leather with dark painted edges",
+        "Gold-tone top zip",
+        "Adjustable buckled shoulder strap on gold-tone rings",
+        "Centre seam with stitched base tab",
+        "Gold-tone DIVELORA coin charm",
+        "Printed twilly scarf",
+        "Brown suede-look lining with slip pocket"
+      ],
+      "colourways": [
+        {
+          "name": "Turquoise",
+          "images": [
+            {
+              "id": "1eyI5_rSQT6ELRlCSTHUCs5g4aSdynEry",
+              "file": "raw/1eyI5_rSQT6ELRlCSTHUCs5g4aSdynEry.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1U8PNvSyVBXW8cVVmavN6fWUaEE8RnEx_",
+              "file": "raw/1U8PNvSyVBXW8cVVmavN6fWUaEE8RnEx_.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL 3/4 front, TR interior top-down, BL side, BR side",
+              "width": 1199,
+              "height": 1312,
+              "quality": "ok",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Apricot",
+          "images": [
+            {
+              "id": "10uTamwgTUIHsL6sLSMWLl_C-ww14XRMz",
+              "file": "raw/10uTamwgTUIHsL6sLSMWLl_C-ww14XRMz.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1fzPL_ZuTLEfrJzi4F6X-7LPnmT69R6ll",
+              "file": "raw/1fzPL_ZuTLEfrJzi4F6X-7LPnmT69R6ll.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL 3/4 front, TR interior top-down, BL side, BR side",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "name": "Raspberry Pink",
+          "images": [
+            {
+              "id": "1JwJdro-bL42Sgt5Jz97G9lnmQDx6oF3v",
+              "file": "raw/1JwJdro-bL42Sgt5Jz97G9lnmQDx6oF3v.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1VlpLacYR9kS40Kx71oCcKP64xETA1Jic",
+              "file": "raw/1VlpLacYR9kS40Kx71oCcKP64xETA1Jic.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL 3/4 front, TR interior top-down, BL side, BR side",
+              "width": 1199,
+              "height": 1312,
+              "quality": "ok",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "key": "buckle-flap-baguette",
+      "suggestedName": "Buckle Flap Baguette",
+      "category": "Shoulder Bags",
+      "description": "East-west flap baguette in smooth leather with a large silver-tone buckle and a DIVELORA bar on the strap. Silver O-rings at each side take a detachable padded shoulder strap; it comes with a pearl-drop charm and a fan-print twilly scarf.",
+      "details": [
+        "Smooth leather flap with buckle strap",
+        "Silver-tone buckle with DIVELORA bar",
+        "Magnetic snap under the flap",
+        "Silver-tone O-ring strap attachments",
+        "Detachable padded shoulder strap",
+        "Silver charm with pearl drop (spiral on blue, ginkgo leaf on lime/rose)",
+        "Fan-print twilly scarf",
+        "Interior zip pocket and slip pocket"
+      ],
+      "colourways": [
+        {
+          "name": "Cornflower Blue",
+          "images": [
+            {
+              "id": "1UU2F2ixYBJkPUM3nAVDndipuB0OMde9j",
+              "file": "raw/1UU2F2ixYBJkPUM3nAVDndipuB0OMde9j.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1ABWhJ9pJDvp6w-eAtPNNbY-GGTJ1dcHQ",
+              "file": "raw/1ABWhJ9pJDvp6w-eAtPNNbY-GGTJ1dcHQ.jpg",
+              "view": "back",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1392,
+              "height": 1044,
+              "quality": "ok",
+              "note": "Drive file is named .png but is really a JPEG (206 KB), saved as .jpg; much more compressed than the others"
+            },
+            {
+              "id": "1mUK48j4x3mP7CDOLb-UtSMMGhg0gYRMT",
+              "file": "raw/1mUK48j4x3mP7CDOLb-UtSMMGhg0gYRMT.png",
+              "view": "side",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1KdBmeRuYLkfOjD4e1DRuJ0JUb3MDaNdM",
+              "file": "raw/1KdBmeRuYLkfOjD4e1DRuJ0JUb3MDaNdM.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1AGQeRMpjyox7i0tPoP1mc-0X5eLOorFV",
+              "file": "raw/1AGQeRMpjyox7i0tPoP1mc-0X5eLOorFV.png",
+              "view": "detail",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "shoulder strap only, coiled"
+            }
+          ]
+        },
+        {
+          "name": "Lime",
+          "images": [
+            {
+              "id": "13nHufbd5lOpogcG3QAER2wkHPRcptS-5",
+              "file": "raw/13nHufbd5lOpogcG3QAER2wkHPRcptS-5.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1S4rL9K_o17rHIY78tC8wNq_HQ2Qa1HAX",
+              "file": "raw/1S4rL9K_o17rHIY78tC8wNq_HQ2Qa1HAX.png",
+              "view": "back",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "19q_-npgkFF3phqxOhiaEGF3xrW1WH4ph",
+              "file": "raw/19q_-npgkFF3phqxOhiaEGF3xrW1WH4ph.png",
+              "view": "side",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "O-ring with charm and scarf"
+            },
+            {
+              "id": "1gsG1dyQVfrAne00D63BIuMS25HmZMQJ-",
+              "file": "raw/1gsG1dyQVfrAne00D63BIuMS25HmZMQJ-.png",
+              "view": "side",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "O-ring with charm only"
+            },
+            {
+              "id": "1fgOkP6tB7fhSliuPpRURGn8txfxdse5R",
+              "file": "raw/1fgOkP6tB7fhSliuPpRURGn8txfxdse5R.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1RVFVpzZTHDRua5-IZWSdh8MX75BUh9NQ",
+              "file": "raw/1RVFVpzZTHDRua5-IZWSdh8MX75BUh9NQ.png",
+              "view": "detail",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "shoulder strap only, coiled"
+            }
+          ]
+        },
+        {
+          "name": "Dusty Rose",
+          "images": [
+            {
+              "id": "1TfYeM5HR79Bh_SeiqXBR9plTXwVWIGBB",
+              "file": "raw/1TfYeM5HR79Bh_SeiqXBR9plTXwVWIGBB.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL front, TR back, BL side, BR interior",
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "no single-view photo for this colour; crop TL panel for main image"
+            },
+            {
+              "id": "1ZNZwgkHE4WY30MdQBpKBC0IYtG8a3qVP",
+              "file": "raw/1ZNZwgkHE4WY30MdQBpKBC0IYtG8a3qVP.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: front, back, side",
+              "width": 2172,
+              "height": 724,
+              "quality": "ok",
+              "note": "shows the LIME-GREEN scarf on the rose bag (mismatched styling); very wide"
+            },
+            {
+              "id": "19Yz2DWF_qHQhD3MU9jjM1c_ACkMKFWkl",
+              "file": "raw/19Yz2DWF_qHQhD3MU9jjM1c_ACkMKFWkl.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: interior top-down, side, coiled strap",
+              "width": 2172,
+              "height": 724,
+              "quality": "ok",
+              "note": "lime-green scarf again; very wide"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": "The charm differs by colour: spiral and pearl on blue, ginkgo leaf and pearl on lime and rose. Two of the three rose photos use the lime colourway's green scarf."
+    },
+    {
+      "key": "heritage-flap-top-handle",
+      "suggestedName": "Heritage Flap Top Handle",
+      "category": "Top Handle",
+      "description": "Structured top-handle bag with a deep front flap, a slim gold DIVELORA bar plate and a stitched rolled handle. It comes with two detachable straps: a thin leather crossbody strap and a woven chevron jacquard strap with DIVELORA-engraved brass hooks.",
+      "details": [
+        "Smooth leather with tonal stitching",
+        "Gold-tone DIVELORA bar plate on flap",
+        "Stitched rolled top handle",
+        "Antique-brass hardware",
+        "Back zip pocket",
+        "Thin detachable leather crossbody strap",
+        "Detachable woven chevron jacquard shoulder strap",
+        "DIVELORA-engraved snap hooks",
+        "Two interior zip compartments, tan lining"
+      ],
+      "colourways": [
+        {
+          "name": "Fuchsia",
+          "images": [
+            {
+              "id": "184I0QRv6eU-8aYTyvi5ofbP2ATR3belk",
+              "file": "raw/184I0QRv6eU-8aYTyvi5ofbP2ATR3belk.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1AF77-PGRCHb0WsjArfO-Q4brRYOfVt-A",
+              "file": "raw/1AF77-PGRCHb0WsjArfO-Q4brRYOfVt-A.png",
+              "view": "side",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1nVYqfUYFMupedPc4CHBXTkjWi1_rHlcF",
+              "file": "raw/1nVYqfUYFMupedPc4CHBXTkjWi1_rHlcF.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "flap open with both straps laid out"
+            },
+            {
+              "id": "1nh_m4TMb2ASYYyByYevUhSvECfZUI_Ry",
+              "file": "raw/1nh_m4TMb2ASYYyByYevUhSvECfZUI_Ry.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "top-down"
+            },
+            {
+              "id": "1yxdT4EX7r4rXhH-xtt7rjasmh420DFi2",
+              "file": "raw/1yxdT4EX7r4rXhH-xtt7rjasmh420DFi2.png",
+              "view": "detail",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "crossbody strap only"
+            },
+            {
+              "id": "1ujK4DGgex6esv7udhkJ574zV9AqrDRV5",
+              "file": "raw/1ujK4DGgex6esv7udhkJ574zV9AqrDRV5.png",
+              "view": "detail",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "jacquard strap only"
+            }
+          ]
+        },
+        {
+          "name": "Forest Green",
+          "images": [
+            {
+              "id": "1abmja1SM7cXUfO84BuAXEhm3fnXMg7ms",
+              "file": "raw/1abmja1SM7cXUfO84BuAXEhm3fnXMg7ms.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "10-panel grid (5 cols x 2 rows): top row front, side, back, 3/4 back, open with straps; bottom row interior, interior close-up, jacquard strap, crossbody strap folded, crossbody strap coiled",
+              "width": 1983,
+              "height": 793,
+              "quality": "ok",
+              "note": "only photo for this colour; very wide (2.5:1), every panel is small; needs cropping. Gold coin+star charm and scarf here; fuchsia shown without them"
+            }
+          ]
+        },
+        {
+          "name": "Watermelon",
+          "images": [
+            {
+              "id": "1ieyQS3lXzamocU6RnfklJjPUKIk57gNt",
+              "file": "raw/1ieyQS3lXzamocU6RnfklJjPUKIk57gNt.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "10-panel grid (5 cols x 2 rows), same layout as Forest Green",
+              "width": 1983,
+              "height": 793,
+              "quality": "ok",
+              "note": "only photo for this colour; needs cropping"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": "Green and watermelon have only one 10-panel sheet each. They need cropping before use as main photos."
+    },
+    {
+      "key": "drawstring-suede-hobo",
+      "suggestedName": "Drawstring Suede Hobo",
+      "category": "Shoulder Bags",
+      "description": "Rounded suede-look drawstring hobo with contrast leather sides and a padded tubular shoulder strap knotted at one end. Leather drawcords end in gunmetal tips, with a cream scarf and an enamel DIVELORA medallion charm.",
+      "details": [
+        "Suede-look body with contrast smooth-leather sides",
+        "Padded tubular knotted shoulder strap",
+        "Leather drawstring through eyelets",
+        "Gunmetal cord tips",
+        "Wavy piped opening",
+        "Enamel DIVELORA medallion charm",
+        "Cream twilly scarf",
+        "Interior zip pocket"
+      ],
+      "colourways": [
+        {
+          "name": "Burnt Orange & Cognac",
+          "images": [
+            {
+              "id": "1yGuVhypJ6egbd-LZhK4teh2uyUwtgONR",
+              "file": "raw/1yGuVhypJ6egbd-LZhK4teh2uyUwtgONR.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "only one photo for this colour"
+            }
+          ]
+        },
+        {
+          "name": "Turquoise & Tan",
+          "images": [
+            {
+              "id": "1rUZti9mkfKsRdmdKS8E3sg6vZcYm-3X6",
+              "file": "raw/1rUZti9mkfKsRdmdKS8E3sg6vZcYm-3X6.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "only one photo for this colour"
+            }
+          ]
+        },
+        {
+          "name": "Ivory & Chocolate",
+          "images": [
+            {
+              "id": "1MtXL0RXbV0vZtr17ts9t96DG5orw5KtS",
+              "file": "raw/1MtXL0RXbV0vZtr17ts9t96DG5orw5KtS.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "mirrored: drawstring and charm on the right"
+            },
+            {
+              "id": "10csLSEAVN7iXpuSWX215KdSeU7hJyZlM",
+              "file": "raw/10csLSEAVN7iXpuSWX215KdSeU7hJyZlM.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 panels: top full-width 3/4 view; bottom-left interior top-down; bottom-right close-up of scarf and charm",
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "key": "signature-zip-tote",
+      "suggestedName": "Signature Zip Tote",
+      "category": "Totes",
+      "description": "Pebbled-leather zip-top tote with a centre seam, a gold DIVELORA bar plate and long shoulder handles stitched onto the front. A gold knot-and-pearl charm and an art-deco fan twilly scarf are tied to the handles.",
+      "details": [
+        "Pebbled leather",
+        "Gold-tone top zip",
+        "Gold-tone DIVELORA bar plate",
+        "Centre front seam",
+        "Long shoulder handles",
+        "Gold knot charm with pearl drop",
+        "Art-deco fan-print twilly scarf",
+        "Interior zip divider, zip and slip pockets, taupe lining"
+      ],
+      "colourways": [
+        {
+          "name": "Tangerine",
+          "images": [
+            {
+              "id": "1T8o1dm-ajdD8pxwbjz_u1FbVxppUTkXF",
+              "file": "raw/1T8o1dm-ajdD8pxwbjz_u1FbVxppUTkXF.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1312,
+              "height": 1199,
+              "quality": "ok",
+              "note": "3/4 front; best single view available"
+            },
+            {
+              "id": "1Ij9tXhH95JxK37o5lzu2HZoGinJke7GS",
+              "file": "raw/1Ij9tXhH95JxK37o5lzu2HZoGinJke7GS.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL front, TR 3/4, BL back, BR 3/4 other side",
+              "width": 1312,
+              "height": 1199,
+              "quality": "ok",
+              "note": "white background, unlike the cream used elsewhere"
+            },
+            {
+              "id": "1WpP-x_AseYAx1-KRnBNi5Ee0NV4TpSYC",
+              "file": "raw/1WpP-x_AseYAx1-KRnBNi5Ee0NV4TpSYC.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL side, TR interior top-down, BL base, BR close-up of plate, charm and scarf",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": "Possibly the same body as minimal-black-tote (similar silhouette and side profile), but the trims differ. Kept separate."
+    },
+    {
+      "key": "minimal-black-tote",
+      "suggestedName": "Minimal Black Tote",
+      "category": "Totes",
+      "description": "Black pebbled-leather zip-top tote with a centre seam and long handles stitched down the front. A silver DIVELORA coin, a bar charm and a cream scarf are tied to one handle.",
+      "details": [
+        "Black pebbled leather",
+        "Top zip with gunmetal pull",
+        "Centre front seam",
+        "Long shoulder handles stitched to front",
+        "Silver-tone DIVELORA coin and bar charm",
+        "Cream twilly scarf",
+        "Interior zip divider, zip and slip pockets, taupe lining"
+      ],
+      "colourways": [
+        {
+          "name": "Black",
+          "images": [
+            {
+              "id": "1IIosk_mGSWwnqQE3rpUrDzJo_j3AtuAY",
+              "file": "raw/1IIosk_mGSWwnqQE3rpUrDzJo_j3AtuAY.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: front, 3/4, side",
+              "width": 2172,
+              "height": 724,
+              "quality": "ok",
+              "note": "very wide 3:1; crop front panel for main image; white background"
+            },
+            {
+              "id": "1rlvemwHVsz5rws11MiDansWNIZ1qd_om",
+              "file": "raw/1rlvemwHVsz5rws11MiDansWNIZ1qd_om.png",
+              "view": "side",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1xm9C3CX93vxsZKZI7lGRjnCa7lv96PYp",
+              "file": "raw/1xm9C3CX93vxsZKZI7lGRjnCa7lv96PYp.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2 stacked top/bottom: interior top-down views",
+              "width": 1536,
+              "height": 1024,
+              "quality": "ok",
+              "note": "white background"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "notes": "Could be a black colourway of signature-zip-tote: same shape, seam and side profile. But it has no front bar plate, a silver coin charm instead of the gold knot charm, and gunmetal hardware. Kept separate until confirmed."
+    },
+    {
+      "key": "croc-chain-flap-bag",
+      "suggestedName": "Croc Chain Flap Bag",
+      "category": "Shoulder Bags",
+      "description": "Compact flap bag in metallic croc-embossed leather. It has a gold-tone DIVELORA plate between two studs, a vertical tab under the flap and a short chain-and-leather shoulder strap with a leather pad. It also comes with a detachable croc crossbody strap.",
+      "details": [
+        "Metallic croc-embossed leather",
+        "Gold-tone DIVELORA plate with twin studs",
+        "Woven chain-and-leather shoulder strap with leather pad",
+        "Detachable croc crossbody strap with gold snap hooks",
+        "Back zip pocket",
+        "Four gold-tone base feet",
+        "Three interior compartments with central zip pocket",
+        "Twilly scarf and gold charm"
+      ],
+      "colourways": [
+        {
+          "name": "Metallic Teal",
+          "images": [
+            {
+              "id": "1RhP59m5HUEdZEHqx9ReKhagPB-PxjIBk",
+              "file": "raw/1RhP59m5HUEdZEHqx9ReKhagPB-PxjIBk.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: front, 3/4, back",
+              "width": 1920,
+              "height": 819,
+              "quality": "ok",
+              "note": "no single-view photo for teal; crop left panel for main image. Near-duplicate: 1hrlONxF_jX_ZTCTaSwyxvF5apLjNj2wI"
+            },
+            {
+              "id": "1AowQOcLI5UvFenPef5l5rcULzNeIPMnB",
+              "file": "raw/1AowQOcLI5UvFenPef5l5rcULzNeIPMnB.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: 3/4 view, base with feet, detachable strap",
+              "width": 2172,
+              "height": 724,
+              "quality": "ok",
+              "note": "near-duplicate: 1tAJr3-dvGbfHSK2s3rIUlfl4LpzTq-8J"
+            },
+            {
+              "id": "1eOxqSNN6iqjXcw46XCuL52eHDk6S_0x3",
+              "file": "raw/1eOxqSNN6iqjXcw46XCuL52eHDk6S_0x3.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: back with flap open, interior top-down, right column strap (top) + side open (bottom)",
+              "width": 2172,
+              "height": 724,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1U75Xjl7ydqK7tYLMUZi2-bNDMOb_lm97",
+              "file": "raw/1U75Xjl7ydqK7tYLMUZi2-bNDMOb_lm97.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1pMEtXLP61b1QdfcsZ8UD5mKnV3PTLods",
+              "file": "raw/1pMEtXLP61b1QdfcsZ8UD5mKnV3PTLods.png",
+              "view": "detail",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1536,
+              "height": 1024,
+              "quality": "ok",
+              "note": "folded croc strap with gold snap hook; could also belong to croc-large-flap-bag"
+            }
+          ]
+        },
+        {
+          "name": "Oxblood Bronze",
+          "images": [
+            {
+              "id": "1jYUaud54HKofmx7VYYjVINGbC25pNcB8",
+              "file": "raw/1jYUaud54HKofmx7VYYjVINGbC25pNcB8.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL front, TR 3/4, BL side/top, BR back",
+              "width": 1199,
+              "height": 1312,
+              "quality": "ok",
+              "note": "crop TL for main image; this colour has a gold coin+bar charm (teal has a gold calla-and-pearl charm)"
+            },
+            {
+              "id": "1x5Go_32BZUJIzcD3H1A8KFoJDM3M6QIx",
+              "file": "raw/1x5Go_32BZUJIzcD3H1A8KFoJDM3M6QIx.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 stacked vertically: back with flap open, interior top-down, strap + side open",
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1Txeojf-A00XSsjV7MHctpDI_0L6WTDjC",
+              "file": "raw/1Txeojf-A00XSsjV7MHctpDI_0L6WTDjC.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: base with feet, folded strap, coiled strap",
+              "width": 1774,
+              "height": 887,
+              "quality": "ok",
+              "note": "base matches the small bag"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": "Sold alongside croc-large-flap-bag; the duo photos are under that product. There is no single-view photo for either colour, so the main image must be cropped from a composite."
+    },
+    {
+      "key": "croc-large-flap-bag",
+      "suggestedName": "Croc Grand Flap Shoulder Bag",
+      "category": "Shoulder Bags",
+      "description": "Large flat flap shoulder bag in metallic croc-embossed leather with a gold DIVELORA plate. The croc top strap clips on with DIVELORA-engraved gold snap hooks. Under the flap are hidden magnetic snaps and a zip-top main compartment.",
+      "details": [
+        "Metallic croc-embossed leather",
+        "Gold-tone DIVELORA plate",
+        "Croc shoulder strap with DIVELORA-engraved gold snap hooks",
+        "Hidden magnetic snaps under flap",
+        "Zip-top main compartment",
+        "Interior zip pocket, grey lining",
+        "Interior strap tab with hook-and-loop"
+      ],
+      "colourways": [
+        {
+          "name": "Metallic Teal",
+          "images": [
+            {
+              "id": "1iiO3IHpOm0FsjRnwL3CvZTyOFcQYgksN",
+              "file": "raw/1iiO3IHpOm0FsjRnwL3CvZTyOFcQYgksN.png",
+              "view": "styled",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "group shot: large bag with the small croc-chain-flap-bag in front. Only front view of the large bag. The small bag here has a bow-and-pearl charm and a striped scarf, unlike its own photos"
+            },
+            {
+              "id": "1dkK_vtK79GnwcdFEcfja0k_rMPaVoMgd",
+              "file": "raw/1dkK_vtK79GnwcdFEcfja0k_rMPaVoMgd.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "flap open, back view"
+            },
+            {
+              "id": "1ZpUBz7y7U_RcRZrRKxYVy48P52Q1IGdz",
+              "file": "raw/1ZpUBz7y7U_RcRZrRKxYVy48P52Q1IGdz.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1536,
+              "height": 1024,
+              "quality": "ok",
+              "note": "top-down"
+            }
+          ]
+        },
+        {
+          "name": "Oxblood Bronze",
+          "images": [
+            {
+              "id": "1wyrukboUjr6OOiTsUgBy6mgNmqMr0WbT",
+              "file": "raw/1wyrukboUjr6OOiTsUgBy6mgNmqMr0WbT.png",
+              "view": "styled",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "group shot with the small croc-chain-flap-bag; only front view of the large bag"
+            },
+            {
+              "id": "1mD7iW0iqa15ZxiWHmWY9HcVLx7s8F_d3",
+              "file": "raw/1mD7iW0iqa15ZxiWHmWY9HcVLx7s8F_d3.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 panels: left large interior top-down; right-top interior with scarf; right-bottom flap open back",
+              "width": 1536,
+              "height": 1024,
+              "quality": "ok",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "notes": "There is no solo front photo; the only front views are the duo shots with the small bag, so the main image needs a crop or a new shot. Assigning the interiors here is by inference: two flap snaps and a hook-and-loop tab, which the small bag lacks."
+    },
+    {
+      "key": "crescent-woven-hobo",
+      "suggestedName": "Crescent Woven Hobo",
+      "category": "Shoulder Bags",
+      "description": "Woven-leather crescent hobo with a smooth rolled handle in gold-tone end caps and a gold padlock-style clasp. It has a gold DIVELORA tag, a striped twilly scarf and a detachable wide crossbody strap.",
+      "details": [
+        "Woven leather crescent body",
+        "Rolled top handle with gold-tone end caps",
+        "Gold-tone padlock-style clasp",
+        "Gold-tone oval DIVELORA tag",
+        "Detachable adjustable crossbody strap with gold studs",
+        "Striped twilly scarf"
+      ],
+      "colourways": [
+        {
+          "name": "Sky Blue",
+          "images": [
+            {
+              "id": "1McP4gQD_lMvT_GCLAW_HfbxzMn7me5tW",
+              "file": "raw/1McP4gQD_lMvT_GCLAW_HfbxzMn7me5tW.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "without crossbody strap"
+            },
+            {
+              "id": "1rgzDx64CliGQiPNtPIR6sILh9BzbaUk7",
+              "file": "raw/1rgzDx64CliGQiPNtPIR6sILh9BzbaUk7.png",
+              "view": "side",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "3/4 view with crossbody strap"
+            },
+            {
+              "id": "1omVKwehAqnF0FDs9T7BacFicKF6LJRiq",
+              "file": "raw/1omVKwehAqnF0FDs9T7BacFicKF6LJRiq.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "with crossbody strap attached"
+            },
+            {
+              "id": "1k4QDABvz9iZFVZC_XuWLNFKyqdmigYW1",
+              "file": "raw/1k4QDABvz9iZFVZC_XuWLNFKyqdmigYW1.png",
+              "view": "detail",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "hardware close-up"
+            }
+          ]
+        },
+        {
+          "name": "Peach",
+          "images": [
+            {
+              "id": "1JURJ3Xl9ptORQaz_qYhkZsigpWnIbFQL",
+              "file": "raw/1JURJ3Xl9ptORQaz_qYhkZsigpWnIbFQL.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "without crossbody strap"
+            },
+            {
+              "id": "1oIUvaqwGliir2QyQwYEFHHWHYRzgAT1T",
+              "file": "raw/1oIUvaqwGliir2QyQwYEFHHWHYRzgAT1T.png",
+              "view": "side",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "3/4 view with crossbody strap"
+            },
+            {
+              "id": "1yG-SZ0Hy9rhtbJfQnGcrmQhAuDnxWLgg",
+              "file": "raw/1yG-SZ0Hy9rhtbJfQnGcrmQhAuDnxWLgg.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "with crossbody strap attached"
+            },
+            {
+              "id": "1uWEzlA-S2ukRlnRJdhGsTAiOnSSnDo1m",
+              "file": "raw/1uWEzlA-S2ukRlnRJdhGsTAiOnSSnDo1m.png",
+              "view": "detail",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "hardware close-up"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "key": "charm-cluster-tote",
+      "suggestedName": "Charm Cluster Tote",
+      "category": "Totes",
+      "description": "Open-top leather tote with rolled double handles, gunmetal side studs and a removable herringbone zip pouch inside. A gunmetal charm cluster (flower, DIVELORA bar, jewel teardrop) and a striped scarf hang from the handles; a detachable crossbody strap is included.",
+      "details": [
+        "Lightly textured leather",
+        "Rolled double top handles",
+        "Gunmetal side studs and strap rings",
+        "Gunmetal charm cluster: flower, DIVELORA bar, jewel teardrop",
+        "Striped twilly scarf",
+        "Detachable crossbody strap",
+        "Removable herringbone zip pouch",
+        "Suede-look interior"
+      ],
+      "colourways": [
+        {
+          "name": "Cherry Red",
+          "images": [
+            {
+              "id": "1H5_6DrhBBPXiGHUx3YpRoLRnc_cnX6a_",
+              "file": "raw/1H5_6DrhBBPXiGHUx3YpRoLRnc_cnX6a_.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1hpMuKyrJZJ_r0Z2XE6x6joHrP8EMoSeb",
+              "file": "raw/1hpMuKyrJZJ_r0Z2XE6x6joHrP8EMoSeb.png",
+              "view": "side",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1rxxJ7xpDF7UHV1yjEVC5NW5ole4sWTv7",
+              "file": "raw/1rxxJ7xpDF7UHV1yjEVC5NW5ole4sWTv7.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "top-down, pouch closed"
+            },
+            {
+              "id": "1ic1oqS6LqDbtezXm6no8xITDDWFQgcbh",
+              "file": "raw/1ic1oqS6LqDbtezXm6no8xITDDWFQgcbh.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "top-down, pouch open"
+            },
+            {
+              "id": "1OUJLtKM-72olGQ1os_apbMUlXQ4VNgwr",
+              "file": "raw/1OUJLtKM-72olGQ1os_apbMUlXQ4VNgwr.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "angled; handles look flat here, rolled in other photos"
+            }
+          ]
+        },
+        {
+          "name": "Azure",
+          "images": [
+            {
+              "id": "1ZCA5hvJx2gntoZ9Ag8vi_guWz8KdXW6v",
+              "file": "raw/1ZCA5hvJx2gntoZ9Ag8vi_guWz8KdXW6v.png",
+              "view": "front",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "crossbody strap laid beside bag"
+            },
+            {
+              "id": "1_UNtiJi2FuYYNN_9NOjtG1TL61KUapF9",
+              "file": "raw/1_UNtiJi2FuYYNN_9NOjtG1TL61KUapF9.png",
+              "view": "side",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "3/4 view with crossbody strap attached"
+            },
+            {
+              "id": "13lBgGeyOTQelzhCI3sEjhGJ7NiKlU2-F",
+              "file": "raw/13lBgGeyOTQelzhCI3sEjhGJ7NiKlU2-F.png",
+              "view": "side",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1RCLjyC0LNjzmud63zw1f_4zsEccYzKEw",
+              "file": "raw/1RCLjyC0LNjzmud63zw1f_4zsEccYzKEw.png",
+              "view": "back",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "1RGcK_-N_goS45HG3a3ZQof8NJRcKqceA",
+              "file": "raw/1RGcK_-N_goS45HG3a3ZQof8NJRcKqceA.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1448,
+              "height": 1086,
+              "quality": "ok",
+              "note": "angled, with charm and scarf"
+            },
+            {
+              "id": "1EQPFSsUkk41QKDX7djy5WZjzfR9vUx9J",
+              "file": "raw/1EQPFSsUkk41QKDX7djy5WZjzfR9vUx9J.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "top-down, pouch closed"
+            },
+            {
+              "id": "1jukJJ3cbbBXSpACxGL2n3P-PYVzSmvM4",
+              "file": "raw/1jukJJ3cbbBXSpACxGL2n3P-PYVzSmvM4.png",
+              "view": "interior",
+              "composite": false,
+              "compositeLayout": null,
+              "width": 1086,
+              "height": 1448,
+              "quality": "ok",
+              "note": "top-down, pouch open"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "key": "woven-east-west-tote",
+      "suggestedName": "Woven East-West Tote",
+      "category": "Totes",
+      "description": "East-west woven-leather shoulder tote with long slim handles. The zip runs past the body onto an extended tab. It has a silver charm cluster (DIVELORA coin, heart, star) and a striped twilly scarf.",
+      "details": [
+        "Woven leather body",
+        "Long slim shoulder handles",
+        "Silver-tone zip extending onto a tab",
+        "Silver-tone DIVELORA coin, heart and star charms",
+        "Striped twilly scarf",
+        "Pastel fabric lining"
+      ],
+      "colourways": [
+        {
+          "name": "Aqua",
+          "images": [
+            {
+              "id": "1i4eczmHI-zloznRJP9RFaeLzBs9husjD",
+              "file": "raw/1i4eczmHI-zloznRJP9RFaeLzBs9husjD.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL front, TR side, BL top-down zip closed, BR interior open",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": "only photo; crop TL for main image"
+            }
+          ]
+        },
+        {
+          "name": "Tangerine",
+          "images": [
+            {
+              "id": "12I6aedLpVRnJkifKJa15k7DW5CekW6zV",
+              "file": "raw/12I6aedLpVRnJkifKJa15k7DW5CekW6zV.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL front, TR side, BL top-down zip closed, BR interior open",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": "only photo; crop TL for main image"
+            }
+          ]
+        },
+        {
+          "name": "Violet",
+          "images": [
+            {
+              "id": "1P6GfGE9cCk9wggQZe2q2wLxg96vG7xf6",
+              "file": "raw/1P6GfGE9cCk9wggQZe2q2wLxg96vG7xf6.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL front, TR side, BL top-down zip closed, BR interior open",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": "only photo; crop TL for main image"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": "Each colour has only one 2x2 sheet. Crop it for main and hover images."
+    },
+    {
+      "key": "leopard-ring-handle-bag",
+      "suggestedName": "Leopard Ring Handle Bag",
+      "category": "Top Handle",
+      "description": "East-west flap bag in a gold-and-black leopard print with a rounded tab flap and a solid gold-tone ring top handle. It has a gold DIVELORA coin and bar charm, a black twilly and a detachable gold leather shoulder strap.",
+      "details": [
+        "Leopard-print pony-hair-look body",
+        "Solid gold-tone ring top handle",
+        "Rounded tab flap with magnetic snap",
+        "Gold metallic leather flap underside and trims",
+        "Detachable gold leather shoulder strap with antique-brass buckle",
+        "Gold-tone DIVELORA coin and bar charm",
+        "Black twilly scarf",
+        "Back zip pocket, two interior compartments"
+      ],
+      "colourways": [
+        {
+          "name": "Gold Leopard",
+          "images": [
+            {
+              "id": "1HWteIymeV4d5UqenkBEqNeXrs9Hb2O-K",
+              "file": "raw/1HWteIymeV4d5UqenkBEqNeXrs9Hb2O-K.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL front, TR 3/4, BL back, BR worn on shoulder strap",
+              "width": 1199,
+              "height": 1312,
+              "quality": "ok",
+              "note": "white background; crop TL for main image"
+            },
+            {
+              "id": "1YPfvmeShWFZbYDM098qjJ7-ZiSr5LE7O",
+              "file": "raw/1YPfvmeShWFZbYDM098qjJ7-ZiSr5LE7O.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL flap open, TR interior top-down, BL strap buckle detail, BR texture close-up",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": "white background"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "key": "turnlock-top-handle",
+      "suggestedName": "Turn-Lock Top Handle",
+      "category": "Top Handle",
+      "description": "Small pebbled-leather top-handle bag with a curved flap, a silver-tone lock and an expanding three-section body. It has a silver charm cluster (DIVELORA coin, heart, star), a twilly scarf and two detachable straps (webbing and leather).",
+      "details": [
+        "Pebbled leather with painted edges",
+        "Curved flap with silver-tone lock",
+        "Top handle on silver-tone rings",
+        "Three-section accordion interior",
+        "Back zip pocket",
+        "Four silver-tone base feet",
+        "Silver-tone DIVELORA coin, heart and star charms",
+        "Detachable webbing guitar strap and leather crossbody strap"
+      ],
+      "colourways": [
+        {
+          "name": "Ivory",
+          "images": [
+            {
+              "id": "1wVM9_DE56ZdCh-2OFY-su3OXV11F5wD-",
+              "file": "raw/1wVM9_DE56ZdCh-2OFY-su3OXV11F5wD-.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL 3/4 front, TR back, BL side, BR side with flap open",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": "grey background; crop TL for main image"
+            },
+            {
+              "id": "1oN1UNbR5bZ5eE2BqZCzNs8e-bVS1b-xn",
+              "file": "raw/1oN1UNbR5bZ5eE2BqZCzNs8e-bVS1b-xn.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid of detail close-ups: handle+scarf, handle side, clasp, base",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": "no full bag in this image"
+            },
+            {
+              "id": "1B3jWoiqCGhJIrEIKBrKW03O9II-UjQwz",
+              "file": "raw/1B3jWoiqCGhJIrEIKBrKW03O9II-UjQwz.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2 side-by-side: cream webbing strap, ivory leather crossbody strap",
+              "width": 1774,
+              "height": 887,
+              "quality": "ok",
+              "note": "straps only"
+            }
+          ]
+        },
+        {
+          "name": "Cognac",
+          "images": [
+            {
+              "id": "1ahp3H-5RsGolXpaCRFia8cdLo4hqTQ9B",
+              "file": "raw/1ahp3H-5RsGolXpaCRFia8cdLo4hqTQ9B.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL 3/4 front, TR back, BL side, BR flap open",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": "white background; crop TL for main image"
+            },
+            {
+              "id": "1ZVJtZA2XLfc1fVX5WX9BfUOG2b73r6JP",
+              "file": "raw/1ZVJtZA2XLfc1fVX5WX9BfUOG2b73r6JP.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL side flap open, TR interior top-down, BL handle close-up, BR base",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": ""
+            },
+            {
+              "id": "15wku7rfa4s0X5MlduUKVOpING5-pmuKo",
+              "file": "raw/15wku7rfa4s0X5MlduUKVOpING5-pmuKo.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2 side-by-side: rust webbing strap, tan leather crossbody strap",
+              "width": 1774,
+              "height": 887,
+              "quality": "ok",
+              "note": "straps only; matched to cognac by colour"
+            }
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "notes": "The two colours share a silhouette, handle, gusset, back zip and charm. The lock differs: ivory has a geometric U-shaped drop lock, cognac a square turn-lock. Cognac also has white contrast stitching. They could be two models; please confirm."
+    },
+    {
+      "key": "checker-woven-mini",
+      "suggestedName": "Checker Woven Mini",
+      "category": "Mini Bags",
+      "description": "Mini zip-top bag in two-tone checkerboard woven leather with a short flat leather handle on gunmetal geometric chain links. A silver DIVELORA coin, a bar charm and a twilly scarf hang from one side.",
+      "details": [
+        "Two-tone checkerboard woven leather",
+        "Gunmetal top zip",
+        "Short leather handle with geometric chain-link connectors",
+        "Silver-tone DIVELORA coin and bar charm",
+        "Twilly scarf"
+      ],
+      "colourways": [
+        {
+          "name": "Cobalt & White",
+          "images": [
+            {
+              "id": "1t4-NSltpbQnZgdBNQxinQUvoqMielBwp",
+              "file": "raw/1t4-NSltpbQnZgdBNQxinQUvoqMielBwp.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: front, 3/4, side",
+              "width": 2007,
+              "height": 783,
+              "quality": "ok",
+              "note": "very wide; crop left panel for main image"
+            }
+          ]
+        },
+        {
+          "name": "Neon Yellow & Sky",
+          "images": [
+            {
+              "id": "1p2MlvSEVl3LSHKDtJKzpFRZekeueQvw5",
+              "file": "raw/1p2MlvSEVl3LSHKDtJKzpFRZekeueQvw5.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: front, 3/4, side",
+              "width": 2172,
+              "height": 724,
+              "quality": "ok",
+              "note": "very wide; crop left panel for main image"
+            }
+          ]
+        },
+        {
+          "name": "Purple & Lilac",
+          "images": [
+            {
+              "id": "1nqlaSG2EaNdJYtTp6mPSflo5QLghTJAA",
+              "file": "raw/1nqlaSG2EaNdJYtTp6mPSflo5QLghTJAA.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: front, 3/4, side",
+              "width": 2007,
+              "height": 783,
+              "quality": "ok",
+              "note": "very wide; crop left panel for main image"
+            }
+          ]
+        },
+        {
+          "name": "Hot Pink & Blush",
+          "images": [
+            {
+              "id": "1WblYyi1E4ZG8Ljl1c4s3cwyXNextEnq1",
+              "file": "raw/1WblYyi1E4ZG8Ljl1c4s3cwyXNextEnq1.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "3 side-by-side: front, 3/4, side",
+              "width": 2172,
+              "height": 724,
+              "quality": "ok",
+              "note": "very wide; crop left panel for main image"
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": "There are no interior photos, and each colour has a single 3-panel strip."
+    },
+    {
+      "key": "watercolour-phone-crossbody",
+      "suggestedName": "Watercolour Phone Crossbody Wallet",
+      "category": "Wallets",
+      "description": "Glossy printed-leather phone crossbody wallet with an envelope front flap, a gold DIVELORA plate and a zip-around wallet section with card slots and ID windows. It has a matching printed crossbody strap and a gold teardrop and bow charm.",
+      "details": [
+        "Glossy painted-floral printed leather",
+        "Envelope flap phone pocket",
+        "Gold-tone DIVELORA plate",
+        "Zip-around wallet with 8 card slots and 2 ID windows",
+        "Back zip pocket",
+        "Matching detachable printed crossbody strap",
+        "Gold-tone teardrop and bow charm"
+      ],
+      "colourways": [
+        {
+          "name": "Sunlit Watercolour",
+          "images": [
+            {
+              "id": "1HtPcVmi7u9FXuk1TGCbAHr2_bHjQ4fxB",
+              "file": "raw/1HtPcVmi7u9FXuk1TGCbAHr2_bHjQ4fxB.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2 side-by-side: left open interior, right front with strap",
+              "width": 1774,
+              "height": 887,
+              "quality": "ok",
+              "note": "crop right panel for main image"
+            },
+            {
+              "id": "1aGoOHS4aG55XOIYA8p6TMm1dXJsVKPSB",
+              "file": "raw/1aGoOHS4aG55XOIYA8p6TMm1dXJsVKPSB.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL front, TR 3/4, BL 3/4 other side, BR side zip",
+              "width": 1254,
+              "height": 1254,
+              "quality": "ok",
+              "note": "no strap shown"
+            }
+          ]
+        },
+        {
+          "name": "Blue Garden",
+          "images": [
+            {
+              "id": "1bujHeR_5yMW3qua7wpF5zs0TEQAWO22i",
+              "file": "raw/1bujHeR_5yMW3qua7wpF5zs0TEQAWO22i.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2 side-by-side: left open interior, right front with strap",
+              "width": 1774,
+              "height": 887,
+              "quality": "ok",
+              "note": "crop right panel for main image"
+            },
+            {
+              "id": "10kEmzfIqDXsVxjw_EU3PFCTdd8e9rxmh",
+              "file": "raw/10kEmzfIqDXsVxjw_EU3PFCTdd8e9rxmh.png",
+              "view": "composite",
+              "composite": true,
+              "compositeLayout": "2x2 grid: TL front with strap, TR 3/4, BL side, BR back with zip pocket",
+              "width": 1312,
+              "height": 1199,
+              "quality": "ok",
+              "note": ""
+            }
+          ]
+        }
+      ],
+      "confidence": "high",
+      "notes": "Filed under Wallets; Crossbody Bags would also fit."
+    }
+  ],
+  "unassigned": [
+    {
+      "id": "1hrlONxF_jX_ZTCTaSwyxvF5apLjNj2wI",
+      "file": "raw/1hrlONxF_jX_ZTCTaSwyxvF5apLjNj2wI.png",
+      "reason": "Near-duplicate of 1RhP59m5HUEdZEHqx9ReKhagPB-PxjIBk (croc-chain-flap-bag, teal): same 3-panel front/3/4/back layout, same 1920x819 size, 3.0/255 mean pixel difference. Not byte-identical (2,530,371 vs 2,491,455 bytes); looks like a re-export. Use one of the two."
+    },
+    {
+      "id": "1tAJr3-dvGbfHSK2s3rIUlfl4LpzTq-8J",
+      "file": "raw/1tAJr3-dvGbfHSK2s3rIUlfl4LpzTq-8J.png",
+      "reason": "Near-duplicate of 1AowQOcLI5UvFenPef5l5rcULzNeIPMnB (croc-chain-flap-bag, teal): same 3-panel 3/4, base and strap layout, same 2172x724 size, 2.3/255 mean pixel difference. Not byte-identical (2,659,880 vs 2,647,656 bytes). Use one of the two."
+    }
+  ],
+  "summary": {
+    "files": 97,
+    "downloaded": 97,
+    "products": 16,
+    "colourways": 37,
+    "assignedImages": 95,
+    "unassignedCount": 2,
+    "composites": 43,
+    "exactDuplicates": "none (no two files share size+dimensions or SHA-1)",
+    "nearDuplicates": [
+      [
+        "1RhP59m5HUEdZEHqx9ReKhagPB-PxjIBk",
+        "1hrlONxF_jX_ZTCTaSwyxvF5apLjNj2wI"
+      ],
+      [
+        "1AowQOcLI5UvFenPef5l5rcULzNeIPMnB",
+        "1tAJr3-dvGbfHSK2s3rIUlfl4LpzTq-8J"
+      ]
+    ],
+    "textAndLogos": "Only DIVELORA branding seen (plates, coins, tags, engraved hooks). No other brand logos, no stock-photo watermarks, no text overlays. Every image is a studio product render on a plain background; no model or lifestyle shots, no banners.",
+    "problems": [
+      "1ABWhJ9pJDvp6w-eAtPNNbY-GGTJ1dcHQ is named .png in Drive but is a JPEG (206 KB, far more compressed than the others); saved as raw/<id>.jpg.",
+      "Many photos are composites (grids or strips). Several colours have no single-view photo: Dusty Rose baguette, Forest Green and Watermelon top-handle, all croc colours, all woven east-west totes, all checker minis, both top-handle turn-lock colours, leopard and black tote. Crop a panel for main and hover images.",
+      "The croc large flap bag has no solo front photo; it only appears in two duo shots with the small croc bag.",
+      "Two of the three Dusty Rose baguette photos show the lime colourway's green scarf (styling mismatch).",
+      "Background colours vary: mostly cream or blush, but the tangerine zip tote, black tote and leopard bag are on white and the ivory/cognac top-handle on grey.",
+      "Single-photo colourways: Violet petal bag, and the Burnt Orange and Turquoise suede hobos."
+    ]
+  }
+}

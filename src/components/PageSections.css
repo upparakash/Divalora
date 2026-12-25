@@ -1,0 +1,9 @@
+.home-featured {
+  padding-top: 90px;
+}
+
+@media (max-width: 720px) {
+  .home-featured {
+    padding-top: 60px;
+  }
+}

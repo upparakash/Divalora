@@ -4,8 +4,10 @@ import BannerCarousel from "../components/BannerCarousel.jsx";
 import CategoryIntro from "../components/CategoryIntro.jsx";
 import ProductGrid from "../components/ProductGrid.jsx";
 import Seo from "../components/Seo.jsx";
+import { siteContent } from "../lib/siteConfig.js";
+import { contentImage } from "../lib/contentImage.js";
 import NotFound from "./NotFound.jsx";
-import { getProducts } from "../lib/api.js";
+import { getCategories, getProducts } from "../lib/api.js";
 import { CATEGORIES, categoryLabelFromSlug } from "../lib/categories.js";
 import "./Handbags.css";
 
@@ -22,6 +24,13 @@ export default function Handbags() {
   const newOnly = searchParams.get("new") === "true";
 
   const [items, setItems] = useState(null);
+  // Filter tabs only for categories that have bags (the current one always shows).
+  const [counts, setCounts] = useState(null);
+  useEffect(() => {
+    getCategories()
+      .then((rows) => setCounts(Object.fromEntries(rows.map((r) => [r.category, r.count]))))
+      .catch(() => setCounts(null));
+  }, []);
   const [error, setError] = useState(null);
 
   const categoryLabel = categorySlug ? categoryLabelFromSlug(categorySlug) : null;
@@ -38,6 +47,10 @@ export default function Handbags() {
 
   if (invalidCategory) return <NotFound />;
 
+  // Banner and intro text: Admin → Website → Pages → Shop page.
+  const page = siteContent("page:handbags");
+  const heroImg = contentImage(page?.hero.image);
+
   const title = newOnly
     ? "New Arrivals"
     : categoryLabel
@@ -46,33 +59,25 @@ export default function Handbags() {
 
   return (
     <>
-      <Seo
-        title={title}
-        description="Shop the DIVELORA handbag collection — signature saffiano, supple Re-Nappa and hand-finished hardware, crafted in Italy."
-      />
+      <Seo title={categoryLabel || newOnly ? title : page?.seo.title || title} description={page?.seo.description} />
       <BannerCarousel
         placement="handbags"
         fallback={{
-          eyebrow: "Bags & Accessories",
-          title: "Leather Goods, Fall / Winter 2026",
-          subtitle: "The Galleria, the Re-Nappa Hobo and the season's essential small leather goods.",
-          tone: "gold",
-          mediaUrl: "/products/pebbled-leather-hobo/1.jpg",
-          mediaType: "image",
+          title: page?.hero.title,
+          subtitle: page?.hero.subtitle,
+          tone: page?.hero.tone,
+          mediaUrl: heroImg.src,
+          mediaSrcSet: heroImg.srcSet,
         }}
       />
-      <CategoryIntro
-        eyebrow="The Selection"
-        title={title}
-        copy="Signature saffiano, supple Re-Nappa and hand-finished hardware — the house's most enduring shapes, alongside the season's new icons."
-      />
+      <CategoryIntro title={title} copy={page?.intro.body} />
 
       <div className="plp-toolbar container">
         <div className="plp-toolbar__tabs">
           <Link to="/handbags" className={"plp-toolbar__tab" + (!categorySlug ? " is-active" : "")}>
             All
           </Link>
-          {CATEGORIES.map((c) => (
+          {CATEGORIES.filter((c) => !counts || counts[c.label] > 0 || c.slug === categorySlug).map((c) => (
             <Link
               key={c.slug}
               to={`/handbags/${c.slug}`}

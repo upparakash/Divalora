@@ -73,6 +73,13 @@ export default function AdminProductList() {
 
   return (
     <>
+      {items.some((p) => p.currency !== "INR") && (
+        <p className="crm-alert crm-alert--static">
+          {items.filter((p) => p.currency !== "INR").length} product(s) are still priced in{" "}
+          {[...new Set(items.filter((p) => p.currency !== "INR").map((p) => p.currency))].join(", ")}. Edit each one and enter the INR
+          price with currency “INR” before launch.
+        </p>
+      )}
       <div className="admin__toolbar">
         <h1>Products ({items.length})</h1>
         <Link to="/admin/products/new" className="admin-btn">
@@ -91,6 +98,7 @@ export default function AdminProductList() {
             <th>Price</th>
             <th>Featured</th>
             <th>New</th>
+            <th>On website</th>
             <th></th>
           </tr>
         </thead>
@@ -109,7 +117,7 @@ export default function AdminProductList() {
                 <td>{p.name}</td>
                 <td>{p.styleCode}</td>
                 <td>{p.category}</td>
-                <td>{formatPrice(p.price, p.currency)}</td>
+                <td>{p.priceOnRequest ? "On request" : formatPrice(p.price, p.currency)}</td>
                 <td>
                   <button
                     className={"admin-tag" + (p.isFeatured ? " admin-tag--on" : "")}
@@ -126,6 +134,15 @@ export default function AdminProductList() {
                     disabled={busyId === p.id}
                   >
                     {p.isNew ? "New" : "—"}
+                  </button>
+                </td>
+                <td>
+                  <button
+                    className={"admin-tag" + (p.isActive !== false ? " admin-tag--on" : "")}
+                    onClick={() => handleToggleFlag(p, "isActive")}
+                    disabled={busyId === p.id}
+                  >
+                    {p.isActive !== false ? "Shown" : "Hidden"}
                   </button>
                 </td>
                 <td>

@@ -1,0 +1,304 @@
+/* ---- Sign in ------------------------------------------------------------- */
+.account__auth {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.account__google {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 44px;
+}
+
+.account__or {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+}
+
+.account__or::before,
+.account__or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.account__methods {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+
+.account__methods button {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 12px;
+  font: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+}
+
+.account__methods button.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.account__code {
+  font-size: 1.4rem !important;
+  letter-spacing: 0.5em;
+  text-align: center;
+}
+
+.account__forgot {
+  align-self: center;
+}
+
+.account__switch {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--charcoal-soft);
+}
+
+/* ---- Overview ------------------------------------------------------------- */
+.account__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.account__head .eyebrow {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.account__quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.account__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.account__tile:hover {
+  border-color: var(--ink);
+}
+
+.account__tile strong {
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.account__tile span {
+  color: var(--charcoal-soft);
+  font-size: 0.9rem;
+}
+
+.account__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
+}
+
+.account__section h2,
+.bag-request h2 {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.account__static {
+  padding: 12px 0;
+  color: var(--charcoal);
+}
+
+.account__section .btn-outline {
+  align-self: flex-start;
+}
+
+/* ---- Addresses --------------------------------------------------------------- */
+.address-book__list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.address-card {
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+}
+
+.address-card.is-selected {
+  border-color: var(--ink);
+}
+
+.address-card__pick {
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.address-card__pick input {
+  margin-top: 4px;
+  accent-color: var(--ink);
+}
+
+.address-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.88rem;
+  color: var(--charcoal);
+}
+
+.address-card__text strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.address-card__text em {
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  margin-left: 6px;
+  border: 1px solid var(--line);
+  color: var(--charcoal-soft);
+}
+
+.address-card__actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.address-form__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ---- Bag page --------------------------------------------------------------------- */
+.bag-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  gap: 56px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.bag-page__lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.bag-page__summary {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--announce-h) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+  background: var(--cream-deep);
+}
+
+.bag-request {
+  margin-top: 16px;
+}
+
+.bag-done {
+  max-width: 560px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.shop-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 0 60px;
+  color: var(--charcoal-soft);
+}
+
+@media (max-width: 900px) {
+  .account__grid,
+  .bag-page__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bag-page__summary {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .account__quick {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .account__quick {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* International phone: dial-code picker + local number */
+.phone-input__row {
+  display: flex;
+  gap: 0.5rem;
+}
+.phone-input__dial {
+  flex: 0 0 7.5rem;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.phone-input__row input {
+  flex: 1 1 auto;
+  min-width: 0;
+}

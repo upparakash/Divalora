@@ -1,75 +1,14 @@
-import { DEMO_PRODUCTS, DEMO_CATEGORIES } from "./staticProducts.js";
+import { mediaUrl } from "./siteConfig.js";
+import { marketHeaders } from "./market.js";
 
 const API_BASE = "/api";
 
-// --- Static fallbacks -------------------------------------------------
-// No backend is deployed for this build yet, so every API call below
-// degrades to filtering/sorting the static demo catalogue instead of
-// throwing. This keeps every page functional for a demo even with no
-// server reachable. Once a real backend is live, these fallbacks simply
-// stop triggering (the real request already succeeded).
-
-const SORTERS = {
-  newest: (a, b) => b.id - a.id,
-  price_asc: (a, b) => a.price - b.price,
-  price_desc: (a, b) => b.price - a.price,
-  curated: (a, b) => a.id - b.id,
-};
-
-function staticProductsResponse({ category, sort, page, limit, featured, isNew, excludeSlug } = {}) {
-  let items = [...DEMO_PRODUCTS];
-  if (category) items = items.filter((p) => p.category === category);
-  if (featured !== undefined) items = items.filter((p) => p.isFeatured === (featured === true || featured === "true"));
-  if (isNew !== undefined) items = items.filter((p) => p.isNew === (isNew === true || isNew === "true"));
-  if (excludeSlug) items = items.filter((p) => p.slug !== excludeSlug);
-
-  items = items.sort(SORTERS[sort] || SORTERS.newest);
-
-  const pageNum = Math.max(1, parseInt(page, 10) || 1);
-  const limitNum = Math.min(60, Math.max(1, parseInt(limit, 10) || 24));
-  const start = (pageNum - 1) * limitNum;
-  const paged = items.slice(start, start + limitNum);
-
-  return { items: paged, total: items.length, page: pageNum, limit: limitNum };
-}
-
-function staticProduct(idOrSlug) {
-  const product = DEMO_PRODUCTS.find((p) => p.slug === idOrSlug || p.styleCode === idOrSlug);
-  if (!product) {
-    const error = new Error("Product not found");
-    error.status = 404;
-    throw error;
-  }
-  return product;
-}
-
-function staticSearch(q, limit) {
-  const query = (q || "").trim().toLowerCase();
-  if (query.length < 2) return { items: [], total: 0, query: q };
-  const limitNum = Math.min(60, Math.max(1, parseInt(limit, 10) || 8));
-  const items = DEMO_PRODUCTS.filter((p) =>
-    [p.name, p.styleCode, p.category, p.colorway].some((f) => f?.toLowerCase().includes(query))
-  ).slice(0, limitNum);
-  return { items, total: items.length, query: q };
-}
-
-async function request(path) {
-  const res = await fetch(`${API_BASE}${path}`);
+async function request(path, options = {}) {
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers: { ...marketHeaders(), ...options.headers } });
   if (!res.ok) {
-    // A real backend always answers with JSON, even for errors. If parsing
-    // fails, this wasn't our API at all — e.g. Vercel's own 404 page when
-    // no backend is deployed — so callers shouldn't treat it as a genuine
-    // "not found" from the app.
-    let body = {};
-    let isApiResponse = true;
-    try {
-      body = await res.json();
-    } catch {
-      isApiResponse = false;
-    }
+    const body = await res.json().catch(() => ({}));
     const error = new Error(body.error || `Request failed: ${res.status}`);
     error.status = res.status;
-    error.isApiResponse = isApiResponse;
     throw error;
   }
   return res.json();
@@ -85,62 +24,74 @@ export function getProducts({ category, sort, page, limit, featured, isNew, excl
   if (isNew !== undefined) params.set("isNew", isNew);
   if (excludeSlug) params.set("excludeSlug", excludeSlug);
   const query = params.toString();
-  return request(`/products${query ? `?${query}` : ""}`).catch(() =>
-    staticProductsResponse({ category, sort, page, limit, featured, isNew, excludeSlug })
-  );
+  return request(`/products${query ? `?${query}` : ""}`);
 }
 
 export function getProduct(idOrSlug) {
-  return request(`/products/${encodeURIComponent(idOrSlug)}`).catch((err) => {
-    // Only trust a 404 as "genuinely not found" if a real backend answered.
-    if (err.status === 404 && err.isApiResponse) throw err;
-    return staticProduct(idOrSlug);
-  });
+  return request(`/products/${encodeURIComponent(idOrSlug)}`);
 }
 
 export function getCategories() {
-  return request("/categories").catch(() => DEMO_CATEGORIES);
+  return request("/categories");
 }
 
 export function search(q, limit) {
   const params = new URLSearchParams({ q });
   if (limit) params.set("limit", limit);
-  return request(`/search?${params.toString()}`).catch(() => staticSearch(q, limit));
+  return request(`/search?${params.toString()}`);
 }
 
-// Product photography convention: /public/products/<slug>/<filename>.
-//
-// Not every product has real photography yet. For the primary (index 0)
-// image, we fall back to a representative photo from the same category
-// rather than showing a bare placeholder — see CATEGORY_FALLBACK_IMAGE.
-// Secondary images (hover swap, extra thumbnails) still fall back to null
-// since there's nothing meaningful to show there.
-const CATEGORY_FALLBACK_IMAGE = {
-  "Shoulder Bag": "/products/pebbled-leather-hobo/1.jpg",
-  Crossbody: "/products/pebbled-leather-hobo/1.jpg",
-  "Mini Bag": "/products/mini-top-handle/1.jpg",
-  Clutch: "/products/leather-wristlet-pouch/1.jpg",
-  Travel: "/products/soft-nappa-shopping-tote/1.jpg",
-};
-
+// Product photography convention: products/<slug>/<filename> in media
+// storage. Returns null when a product has no images yet, so callers can
+// show a placeholder instead of a broken <img>.
 export function productImageUrl(product, index = 0) {
   const filename = product?.images?.[index];
-  if (filename) return `/products/${product.slug}/${filename}`;
-  if (index === 0) return CATEGORY_FALLBACK_IMAGE[product?.category] || null;
-  return null;
+  if (!filename) return null;
+  return mediaUrl(`products/${product.slug}/${filename}`);
+}
+
+const PRODUCT_WIDTHS = [400, 800, 1600];
+const BANNER_WIDTHS = [960, 1920];
+
+function variantsFor(prefix, filename, widths) {
+  const stem = filename.replace(/\.[^.]+$/, "");
+  return widths.map((w) => `${mediaUrl(`${prefix}/${stem}-${w}.webp`)} ${w}w`).join(", ");
+}
+
+// WebP srcset for a product image, or undefined if it hasn't been optimised
+// (the plain JPEG src is used then).
+export function productImageSrcSet(product, index = 0) {
+  const filename = product?.images?.[index];
+  if (!filename || !product.imageVariants?.includes(filename)) return undefined;
+  return variantsFor(`products/${product.slug}`, filename, PRODUCT_WIDTHS);
 }
 
 export function getBanners(placement) {
   return request(`/banners?placement=${encodeURIComponent(placement)}`);
 }
 
-// Banner media convention: /public/banners/<id>/<filename>.
+// Banner media convention: banners/<id>/<filename> in media storage.
 export function bannerMediaUrl(banner) {
   if (!banner?.mediaFilename) return null;
-  return `/banners/${banner.id}/${banner.mediaFilename}`;
+  return mediaUrl(`banners/${banner.id}/${banner.mediaFilename}`);
+}
+
+export function bannerSrcSet(banner) {
+  if (!banner?.mediaFilename || !banner.mediaVariants || banner.mediaType !== "image") return undefined;
+  return variantsFor(`banners/${banner.id}`, banner.mediaFilename, BANNER_WIDTHS);
 }
 
 export function bannerPosterUrl(banner) {
   if (!banner?.posterFilename) return null;
-  return `/banners/${banner.id}/${banner.posterFilename}`;
+  return mediaUrl(`banners/${banner.id}/${banner.posterFilename}`);
+}
+
+// Newsletter / contact / product enquiry. `website` is the hidden honeypot
+// field — real visitors leave it empty.
+export function submitLead(data) {
+  return request("/leads", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...data, pagePath: window.location.pathname }),
+  });
 }

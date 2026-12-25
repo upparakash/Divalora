@@ -1,0 +1,10 @@
+const S = "file:///C:/Users/ADMIN/OneDrive/Desktop/Divelora/server/src";
+const { Product } = await import(`${S}/models/index.js`);
+const { Op } = await import("file:///C:/Users/ADMIN/OneDrive/Desktop/Divelora/server/node_modules/sequelize/lib/index.mjs");
+const fs = await import("fs");
+const slugs = JSON.parse(fs.readFileSync("C:/Users/ADMIN/OneDrive/Desktop/Divelora/product-import/manifest.json","utf8")).products.map(p=>p.key);
+const old = await Product.findAll({ where: { slug: { [Op.notIn]: slugs } }, attributes: ["id","slug","currency","isActive"] });
+console.log("old:", old.length, [...new Set(old.map(p=>p.currency))]);
+const [n] = await Product.update({ isActive: false }, { where: { slug: { [Op.notIn]: slugs } } });
+console.log("hidden:", n);
+process.exit(0);

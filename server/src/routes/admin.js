@@ -1,11 +1,11 @@
 import { Router } from "express";
 import { Op } from "sequelize";
-import fs from "fs/promises";
-import path from "path";
 import { Product, CATEGORIES } from "../models/Product.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
-import { upload, extForMimeType } from "../middleware/upload.js";
-import { PUBLIC_PRODUCTS_DIR } from "../config/paths.js";
+import { upload } from "../middleware/upload.js";
+import { storage } from "../services/storage.js";
+import { processImage, uniqueName, variantName, PRODUCT_WIDTHS } from "../services/images.js";
+import { CURRENCY_CODES } from "../utils/currencies.js";
 
 // Protected by requireAdminAuth where this router is mounted (see app.js).
 export const adminRouter = Router();
@@ -25,6 +25,11 @@ const EDITABLE_FIELDS = [
   "details",
   "isFeatured",
   "isNew",
+  "compareAtPrice",
+  "badge",
+  "isActive",
+  "priceOnRequest",
+  "priceOverrides",
 ];
 
 function validateProductBody(body, { partial = false } = {}) {
@@ -32,13 +37,48 @@ function validateProductBody(body, { partial = false } = {}) {
     const missing = REQUIRED_FIELDS.filter((f) => body[f] === undefined || body[f] === "");
     if (missing.length) return `Missing required field(s): ${missing.join(", ")}`;
   }
+  // The slug is the product's URL and the folder its photos live in.
+  if (body.slug !== undefined && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(body.slug))) {
+    return "Slug may only contain lowercase letters, numbers and single dashes (e.g. structured-saffiano-tote)";
+  }
   if (body.category !== undefined && !CATEGORIES.includes(body.category)) {
     return `Unknown category: ${body.category}`;
   }
   if (body.price !== undefined && Number.isNaN(Number(body.price))) {
     return "Price must be a number";
   }
+  if (body.compareAtPrice !== undefined && body.compareAtPrice !== null && body.compareAtPrice !== "") {
+    const was = Number(body.compareAtPrice);
+    if (!(was > 0)) return "The \"was\" price must be a number";
+    if (body.price !== undefined && was <= Number(body.price)) return "The \"was\" price must be higher than the price (or leave it empty)";
+  }
+  if (body.priceOverrides !== undefined && body.priceOverrides !== null) {
+    if (typeof body.priceOverrides !== "object" || Array.isArray(body.priceOverrides)) return "Prices per currency must be a list of amounts";
+    for (const [code, v] of Object.entries(body.priceOverrides)) {
+      if (!CURRENCY_CODES.includes(code) || code === "INR") return `Unknown currency: ${code}`;
+      if (v !== "" && v !== null && !(Number(v) > 0 && Number(v) < 1e8)) return `The ${code} price must be a positive number (or leave it empty)`;
+    }
+  }
+  if (body.badge !== undefined && body.badge !== null && String(body.badge).length > 24) {
+    return "Sticker text can be at most 24 characters";
+  }
   return null;
+}
+
+// Empty "was" price / sticker means none.
+function cleanOptional(body) {
+  if (body.compareAtPrice === "" || body.compareAtPrice === 0) body.compareAtPrice = null;
+  if (typeof body.badge === "string") body.badge = body.badge.trim() || null;
+  // Hand-set prices per currency: empty boxes mean "convert from INR".
+  if (body.priceOverrides && typeof body.priceOverrides === "object") {
+    const kept = Object.fromEntries(
+      Object.entries(body.priceOverrides)
+        .filter(([, v]) => v !== "" && v !== null && Number(v) > 0)
+        .map(([k, v]) => [k, Math.round(Number(v) * 100) / 100])
+    );
+    body.priceOverrides = Object.keys(kept).length ? kept : null;
+  }
+  return body;
 }
 
 adminRouter.get(
@@ -69,7 +109,7 @@ adminRouter.post(
     const error = validateProductBody(req.body);
     if (error) return res.status(400).json({ error });
 
-    const payload = Object.fromEntries(EDITABLE_FIELDS.map((f) => [f, req.body[f]]).filter(([, v]) => v !== undefined));
+    const payload = cleanOptional(Object.fromEntries(EDITABLE_FIELDS.map((f) => [f, req.body[f]]).filter(([, v]) => v !== undefined)));
 
     const existing = await Product.findOne({
       where: { [Op.or]: [{ styleCode: payload.styleCode }, { slug: payload.slug }] },
@@ -91,9 +131,18 @@ adminRouter.put(
 
     const error = validateProductBody(req.body, { partial: true });
     if (error) return res.status(400).json({ error });
+    if (req.body.slug !== undefined && req.body.slug !== product.slug) {
+      if (product.images?.length) {
+        return res.status(400).json({ error: "Remove this product's photos before changing its slug (the photos are stored under it)" });
+      }
+      if (await Product.count({ where: { slug: req.body.slug, id: { [Op.ne]: product.id } } })) {
+        return res.status(409).json({ error: "Another product already uses this slug" });
+      }
+    }
 
+    const body = cleanOptional({ ...req.body });
     for (const field of EDITABLE_FIELDS) {
-      if (req.body[field] !== undefined) product[field] = req.body[field];
+      if (body[field] !== undefined) product[field] = body[field];
     }
     await product.save();
     res.json(product);
@@ -108,6 +157,7 @@ adminRouter.patch(
 
     if (req.body.isFeatured !== undefined) product.isFeatured = !!req.body.isFeatured;
     if (req.body.isNew !== undefined) product.isNew = !!req.body.isNew;
+    if (req.body.isActive !== undefined) product.isActive = !!req.body.isActive;
     await product.save();
     res.json(product);
   })
@@ -142,9 +192,7 @@ adminRouter.delete(
     if (!product) return res.status(404).json({ error: "Product not found" });
 
     await product.destroy();
-
-    const dir = path.join(PUBLIC_PRODUCTS_DIR, product.slug);
-    await fs.rm(dir, { recursive: true, force: true });
+    await storage.removePrefix(`products/${product.slug}`);
 
     res.status(204).end();
   })
@@ -158,15 +206,18 @@ adminRouter.post(
     if (!product) return res.status(404).json({ error: "Product not found" });
     if (!req.file) return res.status(400).json({ error: "No image file provided" });
 
-    const ext = extForMimeType(req.file.mimetype);
-    const nextIndex = (product.images?.length || 0) + 1;
-    const filename = `${nextIndex}.${ext}`;
+    let processed;
+    try {
+      processed = await processImage(req.file.buffer, { base: uniqueName(), widths: PRODUCT_WIDTHS });
+    } catch {
+      return res.status(400).json({ error: "That file couldn't be read as an image" });
+    }
+    for (const out of processed.outputs) {
+      await storage.put(`products/${product.slug}/${out.name}`, out.buffer, out.contentType);
+    }
 
-    const dir = path.join(PUBLIC_PRODUCTS_DIR, product.slug);
-    await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(path.join(dir, filename), req.file.buffer);
-
-    product.images = [...(product.images || []), filename];
+    product.images = [...(product.images || []), processed.filename];
+    product.imageVariants = [...(product.imageVariants || []), processed.filename];
     await product.save();
 
     res.status(201).json(product);
@@ -180,10 +231,13 @@ adminRouter.delete(
     if (!product) return res.status(404).json({ error: "Product not found" });
 
     const { filename } = req.params;
-    product.images = (product.images || []).filter((f) => f !== filename);
+    if (!(product.images || []).includes(filename)) return res.status(404).json({ error: "Image not found" });
+    product.images = product.images.filter((f) => f !== filename);
+    product.imageVariants = (product.imageVariants || []).filter((f) => f !== filename);
     await product.save();
 
-    await fs.rm(path.join(PUBLIC_PRODUCTS_DIR, product.slug, filename), { force: true });
+    await storage.remove(`products/${product.slug}/${filename}`);
+    for (const w of PRODUCT_WIDTHS) await storage.remove(`products/${product.slug}/${variantName(filename, w)}`);
 
     res.json(product);
   })

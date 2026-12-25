@@ -29,7 +29,6 @@ export default function Search() {
       <Seo title={q ? `Results for "${q}"` : "Search"} noindex />
       <CategoryIntro
         level={1}
-        eyebrow="Search"
         title={q ? `Results for "${q}"` : "Search"}
         copy={
           q.length < 2

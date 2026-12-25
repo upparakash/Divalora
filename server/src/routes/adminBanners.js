@@ -1,10 +1,15 @@
 import { Router } from "express";
-import fs from "fs/promises";
-import path from "path";
 import { Banner, PLACEMENTS, TONES } from "../models/Banner.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { upload, uploadBanner, extForBannerMimeType, isVideoMimeType } from "../middleware/upload.js";
-import { PUBLIC_BANNERS_DIR } from "../config/paths.js";
+import { storage } from "../services/storage.js";
+import { processImage, uniqueName, variantName, BANNER_WIDTHS } from "../services/images.js";
+
+async function removeBannerFile(banner, filename, withVariants) {
+  if (!filename) return;
+  await storage.remove(`banners/${banner.id}/${filename}`);
+  if (withVariants) for (const w of BANNER_WIDTHS) await storage.remove(`banners/${banner.id}/${variantName(filename, w)}`);
+}
 
 // Protected by requireAdminAuth where this router is mounted (see app.js).
 export const adminBannersRouter = Router();
@@ -129,9 +134,7 @@ adminBannersRouter.delete(
     if (!banner) return res.status(404).json({ error: "Banner not found" });
 
     await banner.destroy();
-
-    const dir = path.join(PUBLIC_BANNERS_DIR, String(req.params.id));
-    await fs.rm(dir, { recursive: true, force: true });
+    await storage.removePrefix(`banners/${req.params.id}`);
 
     res.status(204).end();
   })
@@ -145,23 +148,34 @@ adminBannersRouter.post(
     if (!banner) return res.status(404).json({ error: "Banner not found" });
     if (!req.file) return res.status(400).json({ error: "No media file provided" });
 
-    const ext = extForBannerMimeType(req.file.mimetype);
     const isVideo = isVideoMimeType(req.file.mimetype);
-    const filename = `media.${ext}`;
+    const previous = { media: banner.mediaFilename, variants: banner.mediaVariants, poster: banner.posterFilename };
 
-    const dir = path.join(PUBLIC_BANNERS_DIR, String(banner.id));
-    await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(path.join(dir, filename), req.file.buffer);
-
-    // Switching media type invalidates any poster from a previous video.
-    if (!isVideo && banner.posterFilename) {
-      await fs.rm(path.join(dir, banner.posterFilename), { force: true });
+    if (isVideo) {
+      const filename = `${uniqueName("media-")}.${extForBannerMimeType(req.file.mimetype)}`;
+      await storage.put(`banners/${banner.id}/${filename}`, req.file.buffer, req.file.mimetype);
+      banner.mediaFilename = filename;
+      banner.mediaVariants = false;
+    } else {
+      let processed;
+      try {
+        processed = await processImage(req.file.buffer, { base: uniqueName("media-"), widths: BANNER_WIDTHS });
+      } catch {
+        return res.status(400).json({ error: "That file couldn't be read as an image" });
+      }
+      for (const out of processed.outputs) {
+        await storage.put(`banners/${banner.id}/${out.name}`, out.buffer, out.contentType);
+      }
+      banner.mediaFilename = processed.filename;
+      banner.mediaVariants = true;
+      // A poster only belongs to a video.
       banner.posterFilename = null;
     }
-
     banner.mediaType = isVideo ? "video" : "image";
-    banner.mediaFilename = filename;
     await banner.save();
+
+    await removeBannerFile(banner, previous.media, previous.variants);
+    if (!isVideo) await removeBannerFile(banner, previous.poster, false);
 
     res.status(201).json(banner);
   })
@@ -173,12 +187,12 @@ adminBannersRouter.delete(
     const banner = await Banner.findByPk(req.params.id);
     if (!banner) return res.status(404).json({ error: "Banner not found" });
 
-    const dir = path.join(PUBLIC_BANNERS_DIR, String(banner.id));
-    if (banner.mediaFilename) await fs.rm(path.join(dir, banner.mediaFilename), { force: true });
-    if (banner.posterFilename) await fs.rm(path.join(dir, banner.posterFilename), { force: true });
+    await removeBannerFile(banner, banner.mediaFilename, banner.mediaVariants);
+    await removeBannerFile(banner, banner.posterFilename, false);
 
     banner.mediaFilename = null;
     banner.posterFilename = null;
+    banner.mediaVariants = false;
     await banner.save();
 
     res.json(banner);
@@ -196,15 +210,19 @@ adminBannersRouter.post(
     if (!banner) return res.status(404).json({ error: "Banner not found" });
     if (!req.file) return res.status(400).json({ error: "No poster file provided" });
 
-    const ext = req.file.mimetype.split("/")[1];
-    const filename = `poster.${ext === "jpeg" ? "jpg" : ext}`;
+    let processed;
+    try {
+      processed = await processImage(req.file.buffer, { base: uniqueName("poster-"), widths: [] });
+    } catch {
+      return res.status(400).json({ error: "That file couldn't be read as an image" });
+    }
+    const [jpeg] = processed.outputs;
+    await storage.put(`banners/${banner.id}/${jpeg.name}`, jpeg.buffer, jpeg.contentType);
 
-    const dir = path.join(PUBLIC_BANNERS_DIR, String(banner.id));
-    await fs.mkdir(dir, { recursive: true });
-    await fs.writeFile(path.join(dir, filename), req.file.buffer);
-
-    banner.posterFilename = filename;
+    const previous = banner.posterFilename;
+    banner.posterFilename = jpeg.name;
     await banner.save();
+    if (previous) await removeBannerFile(banner, previous, false);
 
     res.status(201).json(banner);
   })

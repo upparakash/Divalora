@@ -1,0 +1,143 @@
+.eng-section {
+  max-width: 980px;
+  margin-bottom: 20px;
+}
+
+.eng-section h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.eng-section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.eng-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 16px 6px 0;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.eng-coupon {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  padding: 14px 0;
+  border-top: 1px solid #eceef1;
+}
+
+.eng-coupon__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.eng-coupon__main code {
+  padding: 3px 8px;
+  border: 1px dashed #b9bec6;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+}
+
+.eng-coupon__meta {
+  grid-column: 1;
+  font-size: 0.82rem;
+}
+
+.eng-coupon__actions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.eng-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: #eceef1;
+  color: #4a5160;
+}
+
+.eng-pill--live {
+  background: #dcf3e2;
+  color: #146c2e;
+}
+
+.eng-pill--ended {
+  background: #f6e3e1;
+  color: #8a2a1f;
+}
+
+.eng-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 20, 30, 0.45);
+  overflow-y: auto;
+}
+
+.eng-modal__box {
+  width: min(760px, 100%);
+}
+
+.eng-modal__box h2 {
+  margin-top: 0;
+}
+
+.eng-reviews {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 900px;
+}
+
+.eng-reviews__body {
+  white-space: pre-line;
+}
+
+.eng-stars {
+  color: #c48a12;
+  letter-spacing: 0.05em;
+}
+
+.eng-stars span {
+  color: #d9dce1;
+}
+
+@media (max-width: 720px) {
+  .eng-coupon {
+    grid-template-columns: 1fr;
+  }
+  .eng-coupon__actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+.crm-dash__map {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+  margin-bottom: 20px;
+}
+
+.crm-dash__map > :first-child {
+  justify-self: stretch;
+}

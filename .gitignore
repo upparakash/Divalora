@@ -26,3 +26,12 @@ server/.env
 *.njsproj
 *.sln
 *.sw?
+
+
+# Environment files (passwords and keys)
+.env
+.env.*
+!.env.example
+
+# Database backups (contain customer data and password hashes)
+backups/

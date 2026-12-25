@@ -10,23 +10,27 @@ export default function ImagePanel({
   title,
   className = "",
   fill = false,
-  image = null,
-  imageAlt = "",
+  image,
+  srcSet,
+  sizes = "(max-width: 900px) 100vw, 50vw",
+  alt = "",
 }) {
-  const safeTone = TONES.includes(tone) ? tone : "cream";
   const [imageFailed, setImageFailed] = useState(false);
+  const safeTone = TONES.includes(tone) ? tone : "cream";
   const showImage = image && !imageFailed;
 
   return (
     <div
-      className={`panel panel--${safeTone} ${className}`}
+      className={`panel panel--${safeTone} ${showImage ? "panel--photo" : ""} ${className}`}
       style={fill ? undefined : { aspectRatio: ratio }}
     >
       {showImage ? (
         <img
-          className="panel__img"
+          className="panel__image"
           src={image}
-          alt={imageAlt}
+          srcSet={srcSet}
+          sizes={srcSet ? sizes : undefined}
+          alt={alt}
           loading="lazy"
           onError={() => setImageFailed(true)}
         />

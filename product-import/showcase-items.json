@@ -1,0 +1,282 @@
+[
+ {
+  "product": "petal-woven-shoulder-bag",
+  "colour": "Coral",
+  "image": {
+   "src": "content/img-my01qtv747e63e.jpg",
+   "alt": "Kamal Woven Shoulder Bag in Coral"
+  }
+ },
+ {
+  "product": "petal-woven-shoulder-bag",
+  "colour": "Sunflower Yellow",
+  "image": {
+   "src": "content/img-my01qucg7534d4.jpg",
+   "alt": "Kamal Woven Shoulder Bag in Sunflower Yellow"
+  }
+ },
+ {
+  "product": "petal-woven-shoulder-bag",
+  "colour": "Violet",
+  "image": {
+   "src": "content/img-my01qup0ab141b.jpg",
+   "alt": "Kamal Woven Shoulder Bag in Violet"
+  }
+ },
+ {
+  "product": "halfmoon-zip-hobo",
+  "colour": "Turquoise",
+  "image": {
+   "src": "content/img-my01qv2w27a355.jpg",
+   "alt": "Chandra Half-Moon Hobo in Turquoise"
+  }
+ },
+ {
+  "product": "halfmoon-zip-hobo",
+  "colour": "Apricot",
+  "image": {
+   "src": "content/img-my01qvki5a5ca8.jpg",
+   "alt": "Chandra Half-Moon Hobo in Apricot"
+  }
+ },
+ {
+  "product": "halfmoon-zip-hobo",
+  "colour": "Raspberry Pink",
+  "image": {
+   "src": "content/img-my01qw6pa7c5d9.jpg",
+   "alt": "Chandra Half-Moon Hobo in Raspberry Pink"
+  }
+ },
+ {
+  "product": "buckle-flap-baguette",
+  "colour": "Cornflower Blue",
+  "image": {
+   "src": "content/img-my01qwnsc69437.jpg",
+   "alt": "Mira East-West Flap Bag in Cornflower Blue"
+  }
+ },
+ {
+  "product": "buckle-flap-baguette",
+  "colour": "Lime",
+  "image": {
+   "src": "content/img-my01qx3a6b0e3d.jpg",
+   "alt": "Mira East-West Flap Bag in Lime"
+  }
+ },
+ {
+  "product": "buckle-flap-baguette",
+  "colour": "Dusty Rose",
+  "image": {
+   "src": "content/img-my01qxgp20542b.jpg",
+   "alt": "Mira East-West Flap Bag in Dusty Rose"
+  }
+ },
+ {
+  "product": "heritage-flap-top-handle",
+  "colour": "Fuchsia",
+  "image": {
+   "src": "content/img-my01qxp8dd0139.jpg",
+   "alt": "Rani Top Handle in Fuchsia"
+  }
+ },
+ {
+  "product": "heritage-flap-top-handle",
+  "colour": "Forest Green",
+  "image": {
+   "src": "content/img-my01qxyza59a73.jpg",
+   "alt": "Rani Top Handle in Forest Green"
+  }
+ },
+ {
+  "product": "heritage-flap-top-handle",
+  "colour": "Watermelon",
+  "image": {
+   "src": "content/img-my01qy6e16b62f.jpg",
+   "alt": "Rani Top Handle in Watermelon"
+  }
+ },
+ {
+  "product": "drawstring-suede-hobo",
+  "colour": "Burnt Orange & Cognac",
+  "image": {
+   "src": "content/img-my01qyc601a829.jpg",
+   "alt": "Saanjh Drawstring Hobo in Burnt Orange & Cognac"
+  }
+ },
+ {
+  "product": "drawstring-suede-hobo",
+  "colour": "Turquoise & Tan",
+  "image": {
+   "src": "content/img-my01qyysef20a4.jpg",
+   "alt": "Saanjh Drawstring Hobo in Turquoise & Tan"
+  }
+ },
+ {
+  "product": "drawstring-suede-hobo",
+  "colour": "Ivory & Chocolate",
+  "image": {
+   "src": "content/img-my01qzeb74ae1f.jpg",
+   "alt": "Saanjh Drawstring Hobo in Ivory & Chocolate"
+  }
+ },
+ {
+  "product": "signature-zip-tote",
+  "colour": "Tangerine",
+  "image": {
+   "src": "content/img-my01qzrna47d62.jpg",
+   "alt": "Noor Zip Tote in Tangerine"
+  }
+ },
+ {
+  "product": "minimal-black-tote",
+  "colour": "Black",
+  "image": {
+   "src": "content/img-my01r0357b7b86.jpg",
+   "alt": "Raat Zip Tote in Black"
+  }
+ },
+ {
+  "product": "croc-chain-flap-bag",
+  "colour": "Metallic Teal",
+  "image": {
+   "src": "content/img-my01r0dxd1c305.jpg",
+   "alt": "Ratna Chain Flap Bag in Metallic Teal"
+  }
+ },
+ {
+  "product": "croc-chain-flap-bag",
+  "colour": "Oxblood Bronze",
+  "image": {
+   "src": "content/img-my01r0nn8236dc.jpg",
+   "alt": "Ratna Chain Flap Bag in Oxblood Bronze"
+  }
+ },
+ {
+  "product": "crescent-woven-hobo",
+  "colour": "Sky Blue",
+  "image": {
+   "src": "content/img-my01r0we03deae.jpg",
+   "alt": "Ira Woven Crescent in Sky Blue"
+  }
+ },
+ {
+  "product": "crescent-woven-hobo",
+  "colour": "Peach",
+  "image": {
+   "src": "content/img-my01r1adec89f6.jpg",
+   "alt": "Ira Woven Crescent in Peach"
+  }
+ },
+ {
+  "product": "charm-cluster-tote",
+  "colour": "Cherry Red",
+  "image": {
+   "src": "content/img-my01r1nq2d448f.jpg",
+   "alt": "Zoya Charm Tote in Cherry Red"
+  }
+ },
+ {
+  "product": "charm-cluster-tote",
+  "colour": "Azure",
+  "image": {
+   "src": "content/img-my01r1xda36926.jpg",
+   "alt": "Zoya Charm Tote in Azure"
+  }
+ },
+ {
+  "product": "woven-east-west-tote",
+  "colour": "Aqua",
+  "image": {
+   "src": "content/img-my01r2idb44557.jpg",
+   "alt": "Lehar Woven Tote in Aqua"
+  }
+ },
+ {
+  "product": "woven-east-west-tote",
+  "colour": "Tangerine",
+  "image": {
+   "src": "content/img-my01r2s4be7d4e.jpg",
+   "alt": "Lehar Woven Tote in Tangerine"
+  }
+ },
+ {
+  "product": "woven-east-west-tote",
+  "colour": "Violet",
+  "image": {
+   "src": "content/img-my01r33bf78c62.jpg",
+   "alt": "Lehar Woven Tote in Violet"
+  }
+ },
+ {
+  "product": "leopard-ring-handle-bag",
+  "colour": "Gold Leopard",
+  "image": {
+   "src": "content/img-my01r3d37bc0fc.jpg",
+   "alt": "Sherni Ring-Handle Bag in Gold Leopard"
+  }
+ },
+ {
+  "product": "turnlock-top-handle",
+  "colour": "Ivory",
+  "image": {
+   "src": "content/img-my01r3ng63e16f.jpg",
+   "alt": "Tara Top Handle in Ivory"
+  }
+ },
+ {
+  "product": "turnlock-top-handle",
+  "colour": "Cognac",
+  "image": {
+   "src": "content/img-my01r3wk299aa6.jpg",
+   "alt": "Tara Top Handle in Cognac"
+  }
+ },
+ {
+  "product": "checker-woven-mini",
+  "colour": "Cobalt & White",
+  "image": {
+   "src": "content/img-my01r45s54ae7a.jpg",
+   "alt": "Shatranj Woven Mini in Cobalt & White"
+  }
+ },
+ {
+  "product": "checker-woven-mini",
+  "colour": "Neon Yellow & Sky",
+  "image": {
+   "src": "content/img-my01r4irab4f39.jpg",
+   "alt": "Shatranj Woven Mini in Neon Yellow & Sky"
+  }
+ },
+ {
+  "product": "checker-woven-mini",
+  "colour": "Purple & Lilac",
+  "image": {
+   "src": "content/img-my01r4weef8322.jpg",
+   "alt": "Shatranj Woven Mini in Purple & Lilac"
+  }
+ },
+ {
+  "product": "checker-woven-mini",
+  "colour": "Hot Pink & Blush",
+  "image": {
+   "src": "content/img-my01r5bp6de9d7.jpg",
+   "alt": "Shatranj Woven Mini in Hot Pink & Blush"
+  }
+ },
+ {
+  "product": "watercolour-phone-crossbody",
+  "colour": "Sunlit Watercolour",
+  "image": {
+   "src": "content/img-my01r5rq1db364.jpg",
+   "alt": "Gulmohar Phone Wallet in Sunlit Watercolour"
+  }
+ },
+ {
+  "product": "watercolour-phone-crossbody",
+  "colour": "Blue Garden",
+  "image": {
+   "src": "content/img-my01r69s7e85be.jpg",
+   "alt": "Gulmohar Phone Wallet in Blue Garden"
+  }
+ }
+]

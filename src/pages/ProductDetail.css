@@ -25,10 +25,16 @@
   background: var(--cream-deep);
 }
 
+/* Photos keep their own aspect ratio so nothing is cropped; 4:5 is only the
+   placeholder's frame. */
+.pdp__main-image--photo {
+  aspect-ratio: auto;
+}
+
 .pdp__main-image img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 .pdp__thumbs {
@@ -61,7 +67,7 @@
 
 .pdp__info {
   position: sticky;
-  top: calc(var(--nav-height) + 30px);
+  top: calc(var(--nav-height) + var(--announce-h) + 30px);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -151,5 +157,441 @@
 
   .pdp__info {
     position: static;
+  }
+}
+
+.pdp__enquiry {
+  margin: 8px 0 28px;
+}
+
+.pdp__enquiry-btn {
+  width: 100%;
+}
+
+.pdp__enquiry-lead {
+  font-size: 0.85rem;
+  color: var(--charcoal-soft);
+  margin-bottom: 12px;
+}
+
+/* Enquiry is secondary to Add to Bag now. */
+.pdp__enquiry .btn-gold.pdp__enquiry-btn {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.pdp__enquiry .btn-gold.pdp__enquiry-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Buying block */
+.pdp-buy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 4px 0 8px;
+}
+
+.pdp-opts {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pdp-opts legend {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+  margin-bottom: 10px;
+}
+
+.pdp-opts legend strong {
+  font-weight: 400;
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.85rem;
+}
+
+.pdp-opts__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pdp-opt {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.pdp-opt:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.pdp-opt.is-active {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.pdp-opt.is-sold-out {
+  color: var(--charcoal-soft);
+  text-decoration: line-through;
+}
+
+.pdp-opt:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pdp-stock {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.pdp-stock--in_stock {
+  color: #1e6b3a;
+}
+
+.pdp-stock--low_stock {
+  color: #a15c00;
+}
+
+.pdp-stock--sold_out {
+  color: #9b1c1c;
+}
+
+.pdp-buy__actions {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.pdp-buy__add {
+  flex: 1;
+}
+
+.pdp-buy__wish {
+  width: 52px;
+  justify-content: center;
+  border: 1px solid var(--line);
+}
+
+.pdp-buy > .pdp-buy__wish {
+  align-self: flex-start;
+  width: auto;
+  padding: 10px 16px;
+}
+
+.pdp-notify {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pdp-notify input {
+  flex: 1;
+  min-width: 180px;
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.pdp-notify__done {
+  flex: 1;
+}
+
+.pdp__enquiry-title {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.pdp__enquiry-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdp__wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.pdp__lora {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink, #1a1a1a);
+  color: #fff;
+  font-family: var(--font-logo, serif);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+/* ==== Maison layout (2026-12-24) ========================================
+   Tall photo stack on the left, a slim sticky panel on the right. */
+
+.pdp__breadcrumb {
+  padding-top: 20px;
+  font-size: 0.7rem;
+}
+
+.pdp__layout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(340px, 1fr);
+  gap: clamp(40px, 5vw, 88px);
+  padding-top: 22px;
+}
+
+.pdp__info {
+  gap: 0;
+  max-width: 440px;
+  padding-top: 18px;
+}
+
+.pdp__title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pdp__info h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 1.8vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+}
+
+.pdp__heart {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: -6px -8px 0 0;
+  border: 0;
+  background: none;
+}
+
+.pdp-meta {
+  margin: 10px 0 0;
+  opacity: 0.85;
+}
+
+/* Price, colour, stock */
+.pdp-buy {
+  gap: 22px;
+  margin: 22px 0 0;
+}
+
+.pdp__price {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.pdp-opts legend {
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.pdp-opts legend strong {
+  font-size: 0.8rem;
+}
+
+.pdp-opt--swatch {
+  width: 62px;
+  height: 78px;
+  padding: 0;
+  overflow: hidden;
+  background: #f2efea;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pdp-opt--swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.35); /* closer on the bag than the full studio frame */
+}
+
+.pdp-opt--swatch.is-active {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.pdp-stock {
+  margin: -6px 0 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  color: var(--charcoal-soft);
+}
+
+/* The heart lives beside the name now. */
+.pdp-buy .pdp-buy__wish {
+  display: none;
+}
+
+/* Actions: one strong black button, a quiet outlined one, a text link. */
+.pdp__enquiry {
+  margin: 26px 0 30px;
+}
+
+.pdp__enquiry-actions {
+  gap: 10px;
+}
+
+.pdp__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 24px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.pdp__cta:hover {
+  background: #f2efea;
+}
+
+.pdp__cta--primary,
+.pdp-buy__add.btn-gold {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  min-height: 54px;
+  letter-spacing: 0.2em;
+}
+
+.pdp__cta--primary:hover,
+.pdp-buy__add.btn-gold:hover {
+  background: #2b2b2b;
+  color: #fff;
+}
+
+.pdp__textlink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.84rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.pdp__textlink:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Detail sections */
+.pdp .accordion__trigger {
+  padding: 20px 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.pdp .accordion__panel {
+  padding: 0 0 22px;
+  font-size: 0.88rem;
+}
+
+.pdp .accordion__panel p + ul,
+.pdp .accordion__panel ul + p,
+.pdp .accordion__panel p + p {
+  margin-top: 12px;
+}
+
+.pdp .accordion__panel a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pdp__style {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.pdp-reviews-link {
+  padding-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .pdp__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-top: 12px;
+  }
+
+  .pdp__info {
+    max-width: none;
+    padding-top: 6px;
+  }
+}
+
+/* ==== Below the full-screen stage: details in two columns ============== */
+.pdp__breadcrumb {
+  scroll-margin-top: calc(var(--nav-height) + var(--announce-h));
+  padding-top: 34px;
+}
+
+.pdp__layout--split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 120px);
+  padding-top: 26px;
+}
+
+.pdp__layout--split .pdp__info {
+  position: static;
+  max-width: 480px;
+}
+
+.pdp__layout--split .pdp__enquiry {
+  margin-bottom: 0;
+}
+
+.pdp__more {
+  padding-top: 18px;
+}
+
+@media (max-width: 900px) {
+  .pdp__layout--split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .pdp__breadcrumb {
+    padding-top: 22px;
   }
 }

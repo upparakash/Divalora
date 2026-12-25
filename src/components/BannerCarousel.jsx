@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Hero from "./Hero.jsx";
-import { getBanners, bannerMediaUrl, bannerPosterUrl } from "../lib/api.js";
+import { getBanners, bannerMediaUrl, bannerPosterUrl, bannerSrcSet } from "../lib/api.js";
 import "./BannerCarousel.css";
 
 const AUTOPLAY_MS = 6000;
@@ -12,6 +12,11 @@ export default function BannerCarousel({ placement, fallback }) {
   const touchStartX = useRef(null);
 
   useEffect(() => {
+    // No placement = a plain hero built in the page editor, no banner slides.
+    if (!placement) {
+      setBanners([]);
+      return;
+    }
     let cancelled = false;
     getBanners(placement)
       .then((data) => {
@@ -82,6 +87,7 @@ export default function BannerCarousel({ placement, fallback }) {
   }
 
   const active = slides[index];
+  const activeMediaUrl = bannerMediaUrl(active);
 
   return (
     <div
@@ -98,15 +104,15 @@ export default function BannerCarousel({ placement, fallback }) {
     >
       <Hero
         key={active.id}
-        eyebrow={active.eyebrow}
         title={active.title}
         subtitle={active.subtitle}
         ctaLabel={active.ctaLabel}
         ctaTo={active.ctaTo}
         tone={active.tone}
-        mediaUrl={bannerMediaUrl(active)}
-        mediaType={active.mediaType}
-        posterUrl={bannerPosterUrl(active)}
+        mediaUrl={activeMediaUrl || fallback.mediaUrl}
+        mediaType={activeMediaUrl ? active.mediaType : "image"}
+        mediaSrcSet={activeMediaUrl ? bannerSrcSet(active) : fallback.mediaSrcSet}
+        posterUrl={bannerPosterUrl(active) || fallback.posterUrl}
       />
 
       {count > 1 && (

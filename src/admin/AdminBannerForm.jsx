@@ -163,10 +163,6 @@ export default function AdminBannerForm({ mode }) {
             </select>
           </div>
           <div className="admin-form__field">
-            <label>Eyebrow</label>
-            <input value={form.eyebrow} onChange={(e) => handleChange("eyebrow", e.target.value)} />
-          </div>
-          <div className="admin-form__field">
             <label>Title</label>
             <input value={form.title} onChange={(e) => handleChange("title", e.target.value)} required />
           </div>
